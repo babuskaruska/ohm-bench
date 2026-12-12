@@ -27,7 +27,7 @@ namespace OpenHardwareMonitor.Tests {
   /// </summary>
   public class LocalizationTests {
 
-    private static readonly string[] Shipped = { "et", "pl", "de" };
+    private static readonly string[] Shipped = { "et", "pl", "de", "pt-BR" };
 
     private static Catalog Load(string json) => Catalog.Load(Encoding.UTF8.GetBytes(json));
 
@@ -128,13 +128,14 @@ namespace OpenHardwareMonitor.Tests {
     [InlineData("et")]
     [InlineData("pl")]
     [InlineData("de")]
+    [InlineData("pt-BR")]
     public void ShippedCatalogsLoadWithoutProblems(string id) {
       Catalog c = Shipping(id);
       Assert.Empty(c.Problems);
       Assert.True(c.Count > 4000, id + " has " + c.Count + " entries");
       Assert.Equal(id, c.Id);
       Assert.Equal(PluralRules.ForLanguage(id), c.PluralRule);
-      Assert.Equal(id switch { "et" => "et-EE", "pl" => "pl-PL", _ => "de-DE" }, c.CultureName);
+      Assert.Equal(id switch { "et" => "et-EE", "pl" => "pl-PL", "pt-BR" => "pt-BR", _ => "de-DE" }, c.CultureName);
     }
 
     /// <summary>The repository's files, read again with a reader that sees repeats.</summary>
@@ -142,6 +143,7 @@ namespace OpenHardwareMonitor.Tests {
     [InlineData("et")]
     [InlineData("pl")]
     [InlineData("de")]
+    [InlineData("pt-BR")]
     public void ShippedCatalogFilesHaveNoRepeatedKeysAndMatchingPlaceholders(string id) {
       string path = Path.Combine(RepositoryRoot(), "Resources", "Lang", id + ".json");
       byte[] bytes = File.ReadAllBytes(path);
@@ -181,6 +183,7 @@ namespace OpenHardwareMonitor.Tests {
     [InlineData("et")]
     [InlineData("pl")]
     [InlineData("de")]
+    [InlineData("pt-BR")]
     public void ShippedCatalogsCoverTheTemplate(string id) {
       string path = Path.Combine(RepositoryRoot(), "Resources", "Lang", "en-template.json");
       using JsonDocument doc = JsonDocument.Parse(File.ReadAllBytes(path));
@@ -204,6 +207,8 @@ namespace OpenHardwareMonitor.Tests {
       Assert.Equal("Ustawienia", Shipping("pl").Get("Settings"));
       Assert.Equal("Lüfter", Shipping("de").Get("Fans"));
       Assert.Equal("Einstellungen", Shipping("de").Get("Settings"));
+      Assert.Equal("Ventoinhas", Shipping("pt-BR").Get("Fans"));
+      Assert.Equal("Configurações", Shipping("pt-BR").Get("Settings"));
     }
 
     private static string RepositoryRoot() {
@@ -314,6 +319,8 @@ namespace OpenHardwareMonitor.Tests {
     [InlineData("et-EE", "et")]
     [InlineData("pl-PL", "pl")]
     [InlineData("de-AT", "de")]
+    [InlineData("pt-BR", "pt-BR")]
+    [InlineData("pt-PT", null)]
     [InlineData("en-US", null)]
     [InlineData("fr-FR", null)]
     public void TheWindowsLanguageHintOnlyOffersShippedLanguages(string culture, string? expected) {

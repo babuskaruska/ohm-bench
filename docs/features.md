@@ -126,8 +126,8 @@ Everything OHM Bench does, what changed since the original 0.9.6, and how light 
 - **Fan wear**: each fan's speed at the same setting over weeks.
 - **Drive activity**: how busy each drive is and its read and write speed,
   without administrator rights.
-- **Languages**: English, Estonian (eesti), Polish (polski) and German
-  (Deutsch); adding one is a single file (see
+- **Languages**: English, Estonian (eesti), Polish (polski), German
+  (Deutsch) and Brazilian Portuguese (português do Brasil); adding one is a single file (see
   [docs/translation.md](translation.md)).
 - **What is supported on this PC**: every part, verified or recognised, what it
   reads and what needs PawnIO.

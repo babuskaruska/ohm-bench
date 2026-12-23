@@ -200,13 +200,28 @@ namespace OpenHardwareMonitor.Hardware.Stress {
     private static readonly Regex XmlTime = new Regex(@"<TimeCreated\s+SystemTime=['""]([^'""]+)['""]", RegexOptions.CultureInvariant);
     private static readonly Regex XmlApicId = new Regex(@"<Data\s+Name=['""]ApicId['""]>\s*(\d+)\s*</Data>", RegexOptions.CultureInvariant);
 
+    /// <summary>
+    /// Windows ends some event texts (Kernel-Power 41, WER 1001) with a NUL,
+    /// which cuts off drawn text and shows as "\u0000" in saved files. Line
+    /// breaks and tabs stay.
+    /// </summary>
+    internal static string? WithoutControlCharacters(string? text) {
+      if (text == null)
+        return null;
+      bool Unwanted(char ch) => char.IsControl(ch) && ch != '\r' && ch != '\n' && ch != '\t';
+      foreach (char ch in text)
+        if (Unwanted(ch))
+          return string.Concat(System.Linq.Enumerable.Where(text, x => !Unwanted(x))).TrimEnd();
+      return text;
+    }
+
     /// <summary>Reads one event's XML (as EvtRender writes it); null when it is not an event.</summary>
     public static WheaRecord? ParseXml(string xml, string? description) {
       Match id = XmlEventId.Match(xml);
       if (!id.Success)
         return null;
       CultureInfo c = CultureInfo.InvariantCulture;
-      var r = new WheaRecord { EventId = int.Parse(id.Groups[1].Value, c), Description = description };
+      var r = new WheaRecord { EventId = int.Parse(id.Groups[1].Value, c), Description = WithoutControlCharacters(description) };
       Match m = XmlLevel.Match(xml);
       if (m.Success)
         r.Level = int.Parse(m.Groups[1].Value, c);

@@ -575,7 +575,8 @@ namespace OpenHardwareMonitor.Hardware.History {
               TimeUtc = time.Value,
               Kind = kind,
               Title = HealthFile.ReadString(x, "title") ?? "",
-              Detail = HealthFile.ReadString(x, "detail"),
+              // Up to 1.1.2 the texts of Windows events were saved with a NUL at the end.
+              Detail = WheaWatcher.WithoutControlCharacters(HealthFile.ReadString(x, "detail")),
               Part = HealthFile.ReadString(x, "part"),
               Component = HealthFile.ReadString(x, "component"),
               Before = HealthFile.ReadString(x, "before"),

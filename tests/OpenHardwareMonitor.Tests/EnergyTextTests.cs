@@ -125,6 +125,27 @@ namespace OpenHardwareMonitor.Tests {
     [InlineData(null)]
     public void NonsenseDoesNotParse(string? text) {
       Assert.False(EnergyText.TryParseDecimal(text, out _));
+      Assert.False(EnergyText.TryParseSingle(text, out _));
+    }
+
+    [Theory]
+    [InlineData("et-EE")]
+    [InlineData("en-US")]
+    public void ALimitTypedWithEitherDecimalMarkIsRead(string culture) {
+      // Alert limits, sensor parameters and sound levels are typed by hand;
+      // with Estonian settings "1.5" used to be refused.
+      System.Globalization.CultureInfo before = System.Globalization.CultureInfo.CurrentCulture;
+      try {
+        System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo(culture);
+        Assert.True(EnergyText.TryParseSingle("1.5", out float point));
+        Assert.True(EnergyText.TryParseSingle("1,5", out float comma));
+        Assert.Equal(1.5f, point);
+        Assert.Equal(1.5f, comma);
+        // Fits a double but not a float.
+        Assert.False(EnergyText.TryParseSingle(new string('9', 60), out _));
+      } finally {
+        System.Globalization.CultureInfo.CurrentCulture = before;
+      }
     }
 
     [Fact]

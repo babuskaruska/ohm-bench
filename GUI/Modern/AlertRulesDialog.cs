@@ -453,8 +453,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
         SetError(Tr("Choose a sensor."));
         return;
       }
-      if (!float.TryParse(valueBox.Text.Trim(), NumberStyles.Float, CultureInfo.CurrentCulture,
-        out float display) || !float.IsFinite(display)) {
+      if (!EnergyText.TryParseSingle(valueBox.Text, out float display)) {
         SetError(Tr("Enter a number for the value."));
         valueBox.Focus();
         return;
@@ -543,8 +542,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
     private string Preview() {
       if (!(sensorBox.SelectedItem is SensorItem item))
         return "";
-      if (!float.TryParse(valueBox.Text.Trim(), NumberStyles.Float, CultureInfo.CurrentCulture,
-        out float value) || !float.IsFinite(value))
+      if (!EnergyText.TryParseSingle(valueBox.Text, out float value))
         return Tr("Enter the value to compare with.");
       string unit = SelectedUnit;
       string limit = AlertValueFormat.Number(value, item.Choice.Type) +

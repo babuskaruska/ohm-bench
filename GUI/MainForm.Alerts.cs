@@ -58,6 +58,8 @@ namespace OpenHardwareMonitor.GUI {
 
     /// <summary>Raised on the sensor thread; the tray marshals to the UI thread.</summary>
     private void OnAlertRaised(object? sender, AlertRecord record) {
+      if (record.LogLine != null)
+        ApplicationLog.Warning(record.LogLine);
       // Actions follow the rule, not the notification switch; the engine
       // decides once per episode (AlertActionRunner).
       RunAlertActions(record);

@@ -28,6 +28,19 @@ namespace OpenHardwareMonitor.Tests {
   /// </summary>
   public class AlertTests {
 
+    [Fact]
+    public void AnAlertLeavesALineForTheApplicationLog() {
+      AlertRecord record = new AlertRecord {
+        Title = "New drive media errors", Message = "Example SSD: the drive now reports 20 media errors, up from 15.",
+        DisplayTitle = "Uued vead", Severity = DiagnosticSeverity.Warning, Notify = true
+      };
+      Assert.Equal("Alert: New drive media errors. Example SSD: the drive now reports 20 media errors, up from 15.",
+        record.LogLine);
+      // A repeat within the cooldown and a recovery are not news.
+      record.Notify = false;
+      Assert.Null(record.LogLine);
+    }
+
     // ---- stubs ----------------------------------------------------------------
 
     private sealed class MemorySettings : ISettings {

@@ -200,10 +200,14 @@ namespace OpenHardwareMonitor.Hardware.Stress {
 
     /// <summary>Stops the running test; the outcome becomes Cancelled.</summary>
     public void Stop() {
+      Stop(Tr("Stopped by you."));
+    }
+
+    private void Stop(string message) {
       RunState? run;
       lock (sync)
         run = current;
-      run?.Run.RequestStop(StressOutcome.Cancelled, Tr("Stopped by you."));
+      run?.Run.RequestStop(StressOutcome.Cancelled, message);
     }
 
     // ---- the run ----------------------------------------------------------------------
@@ -1101,7 +1105,8 @@ namespace OpenHardwareMonitor.Hardware.Stress {
     public static string ExperimentalNote => StressCertificates.ExperimentalNote;
 
     public void Dispose() {
-      Stop();
+      // Also when Windows shuts down or restarts, so not "by you".
+      Stop(Tr("Stopped because OHM Bench closed."));
       Thread? t;
       lock (sync)
         t = coordinator;

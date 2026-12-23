@@ -361,7 +361,12 @@ namespace OpenHardwareMonitor.GUI.Modern {
         if (t >= 1)
           moves.Remove(entry.Key);
       }
-      return moves.Count > 0;
+      if (moves.Count > 0)
+        return true;
+      // The targets were fixed when the glide began. Scrolling meanwhile
+      // moves the page under them, so settle on the present positions.
+      LayoutCards(false);
+      return false;
     }
   }
 
@@ -826,12 +831,16 @@ namespace OpenHardwareMonitor.GUI.Modern {
       }
     }
 
+    /// <summary>
+    /// Compares the names the hardware gave, not the ones the user may have
+    /// typed: a renamed fan must not lose or change its speed sensor.
+    /// </summary>
     private ISensor? GuessSpeedSensor() {
       ISensor? byName = null, byIndex = null;
       foreach (ISensor sensor in control.Hardware.Sensors) {
         if (sensor.SensorType != SensorType.Fan)
           continue;
-        if (string.Equals(sensor.Name, control.Name, StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(sensor.DefaultName, control.DefaultName, StringComparison.OrdinalIgnoreCase))
           byName = sensor;
         else if (sensor.Index == control.Index)
           byIndex = sensor;

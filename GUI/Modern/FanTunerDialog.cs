@@ -625,7 +625,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       if (result.NoiseAfterDb.HasValue)
         after.Text = result.NoiseAfterDb.Value.ToString("0.0", CultureInfo.CurrentCulture);
       static float? Parse(string text) {
-        return float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out float v) && v > 0 && v < 140
+        return EnergyText.TryParseSingle(text, out float v) && v > 0 && v < 140
           ? v : null;
       }
       before.TextChanged += delegate { result.NoiseBeforeDb = Parse(before.Text); changed(); };

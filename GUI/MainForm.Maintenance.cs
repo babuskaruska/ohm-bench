@@ -426,6 +426,9 @@ namespace OpenHardwareMonitor.GUI {
       ApplicationLog.Info("Closing (" + e.CloseReason + "). Sensor access: " + access +
         ". Last sensor update took " +
         poller.LastUpdateMilliseconds.ToString("0", CultureInfo.InvariantCulture) + " ms.");
+      // Windows may end the process before the log's delayed write, and a
+      // shutdown or restart then left no trace.
+      ApplicationLog.Flush();
     }
 
     private static void LogPowerModeChanged(object? sender, PowerModeChangedEventArgs e) {

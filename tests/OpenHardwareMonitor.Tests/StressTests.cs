@@ -1076,6 +1076,25 @@ namespace OpenHardwareMonitor.Tests {
     }
 
     [Fact]
+    public void ARunEndedByClosingTheAppDoesNotSayTheUserStoppedIt() {
+      string folder = Path.Combine(Path.GetTempPath(), "ohm-stress-" + Guid.NewGuid().ToString("N"));
+      Directory.CreateDirectory(folder);
+      try {
+        var computer = new SimComputer();
+        var service = new StressService(computer, new MemorySettings(), folder);
+        service.Start(new StressOptions {
+          Kind = StressKind.Cpu, Intensity = StressIntensity.Small, Duration = TimeSpan.FromMinutes(1), Threads = 1
+        });
+        service.Dispose();   // Windows shuts down, or the window closes
+        StressRunRecord run = Assert.Single(service.RunHistory);
+        Assert.Equal(StressOutcome.Cancelled, run.Outcome);
+        Assert.Equal("Stopped because OHM Bench closed.", run.Message);
+      } finally {
+        Directory.Delete(folder, true);
+      }
+    }
+
+    [Fact]
     public void BenchmarkStopsWhenTheProcessorStaysAboveItsLimit() {
       var computer = new SimComputer();
       var cpu = new SimHardware("Example CPU", HardwareType.CPU, "intelcpu", "0");

@@ -213,6 +213,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
     private float to;
     private double startTime;
     private bool running;
+    private bool scheduled;
     private bool initialized;
 
     public AnimatedValue(Control owner, float durationSeconds = 0.45f,
@@ -269,8 +270,12 @@ namespace OpenHardwareMonitor.GUI.Modern {
       from = Value;
       to = target;
       startTime = Animator.Now;
-      if (!running) {
-        running = true;
+      running = true;
+      // One frame callback per value: a change during an animation (the
+      // odometer resets and starts again) must not add a second one, which
+      // would repaint the same area twice per tick.
+      if (!scheduled) {
+        scheduled = true;
         Animator.Run(Frame);
       }
     }
@@ -285,7 +290,19 @@ namespace OpenHardwareMonitor.GUI.Modern {
     }
 
     private bool Frame() {
-      if (owner.IsDisposed) {
+      bool keep = false;
+      try {
+        keep = Step();
+      } finally {
+        // Also when the owner's repaint throws: the animator drops the callback then.
+        if (!keep)
+          scheduled = false;
+      }
+      return keep;
+    }
+
+    private bool Step() {
+      if (owner.IsDisposed || !running) {
         running = false;
         return false;
       }

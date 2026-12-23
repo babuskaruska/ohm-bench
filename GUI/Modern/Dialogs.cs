@@ -293,7 +293,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
     private bool Apply() {
       List<(IParameter, float)> values = new List<(IParameter, float)>();
       foreach ((IParameter parameter, ModernTextField field) in fields) {
-        if (!float.TryParse(field.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out float value)) {
+        if (!EnergyText.TryParseSingle(field.Text, out float value)) {
           ModernMessage.Show(this, Tr("Parameters"), TrF("\u201c{0}\u201d is not a number ({1}).", field.Text,
             parameter.Name), Tr("Not saved"), Severity.Warm);
           field.Focus();

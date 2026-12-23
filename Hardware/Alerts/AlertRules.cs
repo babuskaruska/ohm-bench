@@ -68,6 +68,16 @@ namespace OpenHardwareMonitor.Hardware.Alerts {
       internal set { displayMessage = value; }
     }
 
+    /// <summary>
+    /// The line for the application log, in English, or null for a repeat
+    /// within the cooldown and for a recovery. A Windows notification can go
+    /// unseen (Windows holds them back during a full-screen game), and the
+    /// list of recent alerts ends with the session.
+    /// </summary>
+    public string? LogLine {
+      get { return Notify ? "Alert: " + Title + ". " + Message : null; }
+    }
+
     public string? HardwareName { get; internal set; }
 
     public string? SensorIdentifier { get; internal set; }

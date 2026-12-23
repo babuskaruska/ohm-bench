@@ -179,6 +179,22 @@ namespace OpenHardwareMonitor.Tests {
     }
 
     [Fact]
+    public void EventTextFromWindowsHasNoControlCharacters() {
+      // Kernel-Power 41 and WER 1001 texts end in a NUL, which cuts off drawn text.
+      WheaRecord? read = WheaWatcher.ParseXml("<Event><System><EventID>41</EventID></System></Event>",
+        "Line one.\r\nLine two.\0");
+      Assert.Equal("Line one.\r\nLine two.", read!.Description);
+
+      // Events saved before the fix are cleaned when the file is read.
+      TimelineService old = new TimelineService(root, () => Now);
+      old.AddEvent(TimelineEventKind.UnexpectedRestart, "Restarted", "unexpectedly.\0", key: "win:41:1", source: "windows");
+      Assert.True(old.Save());
+      TimelineService timeline = new TimelineService(root, () => Now);
+      timeline.Load();
+      Assert.Equal("unexpectedly.", Assert.Single(timeline.Events).Detail);
+    }
+
+    [Fact]
     public void TestResultsImportOnceWithTheirScores() {
       TimelineService timeline = new TimelineService(root, () => Now);
       BenchmarkResult bench = new BenchmarkResult {

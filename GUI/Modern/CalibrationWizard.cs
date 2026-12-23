@@ -402,6 +402,13 @@ namespace OpenHardwareMonitor.GUI.Modern {
     private void ComputeTemperatureResult() {
       result = null;
       DateTime now = DateTime.UtcNow;
+      for (int i = 0; i < points; i++)
+        if (!double.IsFinite(raws[i]) || !double.IsFinite(references[i])) {
+          // The sensor gave no reading when the probe's was typed: there is
+          // nothing to compare with, so no correction may be saved.
+          problem = Tr("No reading at the moment.");
+          return;
+        }
       if (points == 1) {
         result = CalibrationMath.OnePoint((float)raws[0], (float)references[0], now, ProbeMethod);
       } else if (points == 2) {

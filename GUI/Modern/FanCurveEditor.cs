@@ -892,7 +892,9 @@ namespace OpenHardwareMonitor.GUI.Modern {
           Describe();
         }
         Invalidate();
-      } else if (e.Button == MouseButtons.Right && hit >= 0) {
+      } else if (e.Button == MouseButtons.Right && hit >= 0 && dragging < 0) {
+        // Not during a drag: the dragged point's index would then be wrong,
+        // or past the end of the list.
         RemovePoint(hit);
       }
     }
@@ -965,7 +967,9 @@ namespace OpenHardwareMonitor.GUI.Modern {
 
     protected override void OnKeyDown(KeyEventArgs e) {
       base.OnKeyDown(e);
-      if (!Enabled || points.Count == 0)
+      // The mouse holds a point while it drags; adding or removing one with
+      // a key would leave the drag on another point, or on none.
+      if (!Enabled || points.Count == 0 || dragging >= 0)
         return;
       if (selected < 0)
         selected = 0;

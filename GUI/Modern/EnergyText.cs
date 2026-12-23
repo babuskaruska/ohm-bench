@@ -307,6 +307,13 @@ namespace OpenHardwareMonitor.GUI.Modern {
       return !double.IsNaN(value) && !double.IsInfinity(value);
     }
 
+    /// <summary><see cref="TryParseDecimal"/> for a value kept as a float.</summary>
+    public static bool TryParseSingle(string? text, out float value) {
+      bool ok = TryParseDecimal(text, out double number);
+      value = (float)number;
+      return ok && float.IsFinite(value);
+    }
+
     /// <summary>How a setting stores a number: invariant, no exponent, no trailing zeros.</summary>
     public static string Invariant(double value) {
       return value.ToString("0.######", CultureInfo.InvariantCulture);

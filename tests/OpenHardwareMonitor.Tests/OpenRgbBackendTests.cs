@@ -19,11 +19,12 @@ using Xunit;
 
 namespace OpenHardwareMonitor.Tests {
 
+  [Collection(RealTimeCollection.Name)]
   public class OpenRgbBackendTests {
 
     private static OpenRgbBackend NewBackend(FakeOpenRgbServer fake) {
       OpenRgbBackend backend = new OpenRgbBackend(() => new OpenRgbClient("OHM tests") {
-        ProtocolVersionTimeout = TimeSpan.FromMilliseconds(300)
+        ProtocolVersionTimeout = TimeSpan.FromSeconds(30)
       }) {
         MinRetry = TimeSpan.FromMilliseconds(100),
         MaxRetry = TimeSpan.FromMilliseconds(400)

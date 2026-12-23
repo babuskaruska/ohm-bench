@@ -19,8 +19,19 @@ using System.Threading;
 using System.Threading.Tasks;
 using OpenHardwareMonitor.Hardware.Lighting;
 using OpenHardwareMonitor.Hardware.Lighting.OpenRgb;
+using Xunit;
 
 namespace OpenHardwareMonitor.Tests {
+
+  /// <summary>
+  /// Tests that measure real time or talk over a real socket run one after
+  /// another, once the parallel ones are done: beside them, a small build
+  /// machine left no thread free for seconds and they failed by chance.
+  /// </summary>
+  [CollectionDefinition(Name, DisableParallelization = true)]
+  public sealed class RealTimeCollection {
+    public const string Name = "Real time";
+  }
 
   /// <summary>
   /// An in-process stand-in for OpenRGB's SDK server on a free loopback
@@ -162,7 +173,7 @@ namespace OpenHardwareMonitor.Tests {
     }
 
     /// <summary>Polls until <paramref name="condition"/> holds or the timeout passes.</summary>
-    public static bool WaitUntil(Func<bool> condition, int timeoutMilliseconds = 5000) {
+    public static bool WaitUntil(Func<bool> condition, int timeoutMilliseconds = 30000) {
       DateTime end = DateTime.UtcNow.AddMilliseconds(timeoutMilliseconds);
       while (DateTime.UtcNow < end) {
         if (condition())

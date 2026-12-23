@@ -24,13 +24,16 @@ using Xunit;
 namespace OpenHardwareMonitor.Tests {
 
   /// <summary>The client against <see cref="FakeOpenRgbServer"/>, an in-process fake.</summary>
+  [Collection(RealTimeCollection.Name)]
   public class OpenRgbClientTests {
 
-    private static OpenRgbClient NewClient() {
+    // Generous times: a busy build machine once took longer than 300 ms to
+    // answer. Only the server that never answers needs a short wait.
+    private static OpenRgbClient NewClient(int versionMilliseconds = 30000) {
       return new OpenRgbClient("OHM tests") {
-        ConnectTimeout = TimeSpan.FromSeconds(2),
-        RequestTimeout = TimeSpan.FromSeconds(3),
-        ProtocolVersionTimeout = TimeSpan.FromMilliseconds(300)
+        ConnectTimeout = TimeSpan.FromSeconds(30),
+        RequestTimeout = TimeSpan.FromSeconds(30),
+        ProtocolVersionTimeout = TimeSpan.FromMilliseconds(versionMilliseconds)
       };
     }
 
@@ -59,7 +62,7 @@ namespace OpenHardwareMonitor.Tests {
     public async Task FallsBackToProtocol0WhenTheServerDoesNotAnswer() {
       using FakeOpenRgbServer fake = new FakeOpenRgbServer(null,
         FakeOpenRgbServer.Ram("Stick", "I2C: 0x58"), FakeOpenRgbServer.Ram("Stick", "I2C: 0x59"));
-      using OpenRgbClient rgb = NewClient();
+      using OpenRgbClient rgb = NewClient(300);
       await rgb.ConnectAsync("127.0.0.1", fake.Port);
       Assert.Equal(0u, rgb.ProtocolVersion);
       IReadOnlyList<OpenRgbController> controllers = await rgb.RequestControllersAsync();

@@ -150,6 +150,7 @@ namespace OpenHardwareMonitor.Tests {
     }
   }
 
+  [Collection(RealTimeCollection.Name)]
   public class MqttClientTests {
 
     private static MqttConnectionOptions Options(FakeMqttBroker broker) {
@@ -286,6 +287,7 @@ namespace OpenHardwareMonitor.Tests {
     }
   }
 
+  [Collection(RealTimeCollection.Name)]
   public class MqttPublisherTests {
 
     private static SensorSample Cpu(float? value, string id = "/intelcpu/0/temperature/0",

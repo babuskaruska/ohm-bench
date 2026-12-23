@@ -31,6 +31,7 @@ namespace OpenHardwareMonitor.Tests {
   /// answers, polling and backoff, DPAPI token storage, the pairing link,
   /// LAN discovery packets, and the web dashboard's files as served.
   /// </summary>
+  [Collection(RealTimeCollection.Name)]
   public class MultiPcTests {
 
     private sealed class MemorySettings : ISettings {

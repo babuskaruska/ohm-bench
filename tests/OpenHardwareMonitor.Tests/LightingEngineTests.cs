@@ -77,6 +77,7 @@ namespace OpenHardwareMonitor.Tests {
     }
   }
 
+  [Collection(RealTimeCollection.Name)]
   public class LightingEngineTests {
 
     private readonly ITestOutputHelper output;

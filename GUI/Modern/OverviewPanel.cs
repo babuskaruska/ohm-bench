@@ -583,7 +583,12 @@ namespace OpenHardwareMonitor.GUI.Modern {
         if (t >= 1)
           moves.Remove(entry.Key);
       }
-      return moves.Count > 0;
+      if (moves.Count > 0)
+        return true;
+      // The targets were fixed when the glide began. Scrolling meanwhile
+      // moves the rack under them, so settle on the present positions.
+      LayoutCards(false);
+      return false;
     }
 
     // ---- sensor helpers -----------------------------------------------------------

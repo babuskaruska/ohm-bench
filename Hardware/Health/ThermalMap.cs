@@ -543,7 +543,7 @@ namespace OpenHardwareMonitor.Hardware.Health {
           case HardwareType.GpuAti:
           case HardwareType.GpuIntel:
             bool discrete = hardware.HardwareType != HardwareType.GpuIntel ||
-              hardware.Name.IndexOf("Arc", StringComparison.OrdinalIgnoreCase) >= 0;
+              hardware.DefaultName.IndexOf("Arc", StringComparison.OrdinalIgnoreCase) >= 0;
             if (!discrete) {
               inventory.IntegratedGraphics = true;
               break;
@@ -556,7 +556,7 @@ namespace OpenHardwareMonitor.Hardware.Health {
           case HardwareType.HDD:
             ComponentBinding? drive = Binding(CoolingComponentKind.Drive, hardware);
             ThermalSource source = drive != null ? From(drive, hardware.Name) : new ThermalSource(hardware.Name) { Hardware = hardware };
-            if (hardware is HDD.NVMeDrive || hardware.Name.IndexOf("NVMe", StringComparison.OrdinalIgnoreCase) >= 0)
+            if (hardware is HDD.NVMeDrive || hardware.DefaultName.IndexOf("NVMe", StringComparison.OrdinalIgnoreCase) >= 0)
               inventory.M2Drives.Add(source);
             else
               inventory.SataDrives.Add(source);

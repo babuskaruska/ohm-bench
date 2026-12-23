@@ -148,7 +148,7 @@ namespace OpenHardwareMonitor.GUI {
           return null;
         }
         if (graphics) {
-          int adapter = GpuFanTuning.ChooseAdapter(service.GpuAdapters, control.Hardware?.Name);
+          int adapter = GpuFanTuning.ChooseAdapter(service.GpuAdapters, control.Hardware?.DefaultName);
           if (adapter < 0) {
             problem = Tr("The graphics card test cannot run on this PC. Choose your own load, such as a game.");
             return null;

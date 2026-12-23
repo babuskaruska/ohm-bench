@@ -67,6 +67,10 @@ namespace OpenHardwareMonitor.Hardware {
       }
     }
 
+    public string DefaultName {
+      get { return name; }
+    }
+
     public string Name {
       get {
         return customName;

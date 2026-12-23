@@ -34,6 +34,14 @@ namespace OpenHardwareMonitor.Hardware {
   public interface IHardware : IElement {
 
     string Name { get; set; }
+
+    /// <summary>
+    /// The name the device gives itself, before any rename by the user.
+    /// Whatever is worked out from a name (its power figures, which stored
+    /// history is its own) uses this one, and so does what is shared.
+    /// </summary>
+    string DefaultName { get { return Name; } }
+
     Identifier Identifier { get; }
 
     HardwareType HardwareType { get; }

@@ -83,17 +83,17 @@ namespace OpenHardwareMonitor.Hardware.Stress {
           case HardwareType.GpuNvidia:
           case HardwareType.GpuAti:
           case HardwareType.GpuIntel:
-            if (gpu == null || Matches(h.Name, gpuName) && !Matches(gpu.Name, gpuName))
+            if (gpu == null || Matches(h.DefaultName, gpuName) && !Matches(gpu.DefaultName, gpuName))
               gpu = h;
             break;
         }
       }
       if (cpu != null) {
-        CpuName = cpu.Name;
+        CpuName = cpu.DefaultName;
         ResolveCpu(cpu);
       }
       if (gpu != null) {
-        GpuName = gpu.Name;
+        GpuName = gpu.DefaultName;
         ResolveGpu(gpu);
       }
       foreach (IHardware h in all)

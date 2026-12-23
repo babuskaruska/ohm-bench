@@ -71,7 +71,7 @@ namespace OpenHardwareMonitor.Hardware.Doctor {
       double? input = Get(psu, SensorType.Power, "Input", "Input Power", "Power In");
       double? output = Get(psu, SensorType.Power, "Output", "Output Power", "Power Out");
       double? reported = Get(psu, SensorType.Level, "Efficiency");
-      double? rated = PowerRules.CapacityFromName(psu.Name);
+      double? rated = PowerRules.CapacityFromName(psu.DefaultName);
       double? efficiency = reported.HasValue && reported.Value > 0 && reported.Value <= 100 && (input ?? output ?? 0) >= PsuMath.MinInputWatts * 0.8
         ? reported : PsuMath.Efficiency(input, output);
       string? tempName = null;

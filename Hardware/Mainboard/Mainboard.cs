@@ -110,6 +110,10 @@ namespace OpenHardwareMonitor.Hardware.Mainboard {
       }
     }
 
+    public string DefaultName {
+      get { return name; }
+    }
+
     public string Name {
       get {
         return customName;

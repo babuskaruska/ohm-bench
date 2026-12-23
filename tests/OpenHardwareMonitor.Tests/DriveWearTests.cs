@@ -138,6 +138,48 @@ namespace OpenHardwareMonitor.Tests {
     }
 
     [Fact]
+    public void ARenamedDriveKeepsItsHistory() {
+      using (Rig rig = new Rig()) {
+        rig.Run(3);
+        rig.Service.Save();
+
+        // Renamed in the sensor tree; the new name is read at the next start.
+        rig.Drive.Name = "Games";
+        rig.Service = rig.Create();
+        rig.Service.Load();
+        rig.Run(1);
+        DriveWear d = rig.Service.Evaluate().Drives.Single();
+        Assert.Equal("Games", d.Name);
+        Assert.True(d.HasPace);
+        rig.Service.Save();
+
+        // Named back, and once more to something else.
+        rig.Drive.Name = "Games 2";
+        rig.Service = rig.Create();
+        rig.Service.Load();
+        rig.Run(1);
+        Assert.True(rig.Service.Evaluate().Drives.Single().HasPace);
+      }
+    }
+
+    [Fact]
+    public void ADriveRenamedBeforeTheModelWasStoredKeepsItsHistory() {
+      using (Rig rig = new Rig()) {
+        rig.Drive.Name = "Games";
+        rig.Run(3);
+        rig.Service.Save();
+        // Files up to 1.1.2 hold only the name shown.
+        string file = System.IO.Directory.GetFiles(rig.Directory, "*.json").Single();
+        string text = System.Text.RegularExpressions.Regex.Replace(File.ReadAllText(file), "\"model\":\"[^\"]*\",", "");
+        File.WriteAllText(file, text);
+        rig.Service = rig.Create();
+        rig.Service.Load();
+        rig.Run(1);
+        Assert.True(rig.Service.Evaluate().Drives.Single().HasPace);
+      }
+    }
+
+    [Fact]
     public void ASingleDayHasNoPaceYet() {
       using (Rig rig = new Rig()) {
         rig.Run(1);

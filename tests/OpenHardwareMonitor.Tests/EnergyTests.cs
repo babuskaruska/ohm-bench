@@ -112,6 +112,26 @@ namespace OpenHardwareMonitor.Tests {
 
   public class EnergyEstimatorTests {
 
+    [Fact]
+    public void RenamingTheProcessorOrGraphicsCardDoesNotChangeTheEstimate() {
+      double Total(bool renamed) {
+        using (EnergyRig rig = Desktop(out SimSensor cpuPower, out SimSensor cpuLoad, out SimSensor gpuPower)) {
+          // No power sensors: the estimate comes from the model names.
+          foreach (SimSensor s in new[] { cpuPower, gpuPower })
+            ((SimHardware)s.Hardware).Remove(s);
+          cpuLoad.Value = 60;
+          if (renamed)
+            foreach (IHardware h in rig.Computer.Hardware)
+              h.Name = "Mine";
+          rig.Service.Sample(rig.Now);
+          return rig.Service.Current!.WallWatts;
+        }
+      }
+      double before = Total(false);
+      Assert.True(before > 0);
+      Assert.Equal(before, Total(true), 3);
+    }
+
     private static EnergyRig Desktop(out SimSensor cpuPower, out SimSensor cpuLoad, out SimSensor gpuPower) {
       EnergyRig rig = new EnergyRig(EnergyRig.Local(2026, 11, 2, 10));
       SimHardware cpu = new SimHardware("Intel Core i7-14700KF", HardwareType.CPU, "intelcpu", "0");

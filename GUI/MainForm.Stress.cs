@@ -201,7 +201,7 @@ namespace OpenHardwareMonitor.GUI {
         foreach (IHardware hardware in computer.Hardware) {
           if (hardware.HardwareType != HardwareType.CPU)
             continue;
-          cpuName = hardware.Name;
+          cpuName = hardware.DefaultName;
           if (!fromSensors)
             break;
           SortedDictionary<int, string> cores = new SortedDictionary<int, string>();

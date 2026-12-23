@@ -59,11 +59,13 @@ namespace OpenHardwareMonitor.Tests {
 
     public SimHardware(string name, HardwareType type, params string[] id) {
       Name = name;
+      DefaultName = name;
       HardwareType = type;
       Identifier = new Identifier(id);
     }
 
     public string Name { get; set; }
+    public string DefaultName { get; }
     public Identifier Identifier { get; }
     public HardwareType HardwareType { get; }
     public string GetReport() { return ""; }

@@ -397,7 +397,7 @@ namespace OpenHardwareMonitor.Hardware.Energy {
               Load = Pick(h, SensorType.Load, CpuLoads),
               Pl1 = Pick(h, SensorType.Power, "CPU Power Limit PL1")
             };
-            (b.IdleWatts, b.FullWatts) = PowerRules.CpuFromName(h.Name, laptop);
+            (b.IdleWatts, b.FullWatts) = PowerRules.CpuFromName(h.DefaultName, laptop);
             cpus.Add(b);
             break;
           }
@@ -416,7 +416,7 @@ namespace OpenHardwareMonitor.Hardware.Energy {
               if (b.Power == null && b.ExtraPower == null)
                 b.Power = Pick(h, SensorType.Power, GpuPowers);
             }
-            (b.IdleWatts, b.FullWatts) = PowerRules.GpuFromName(h.Name);
+            (b.IdleWatts, b.FullWatts) = PowerRules.GpuFromName(h.DefaultName);
             gpus.Add(b);
             break;
           }
@@ -425,7 +425,7 @@ namespace OpenHardwareMonitor.Hardware.Energy {
               psuInput = Pick(h, SensorType.Power, PsuInputs);
               psuOutput = Pick(h, SensorType.Power, PsuOutputs);
               if (psuInput != null || psuOutput != null)
-                psuCapacity = PowerRules.CapacityFromName(h.Name) ?? PowerRules.DefaultPsuCapacity;
+                psuCapacity = PowerRules.CapacityFromName(h.DefaultName) ?? PowerRules.DefaultPsuCapacity;
             }
             break;
           case HardwareType.SuperIO:
@@ -504,7 +504,7 @@ namespace OpenHardwareMonitor.Hardware.Energy {
         else if (s.DefaultName == "Remaining Life")
           life = true;
       }
-      string n = drive.Name.ToUpperInvariant();
+      string n = drive.DefaultName.ToUpperInvariant();
       if (spare || n.Contains("NVME"))
         return PowerRules.NvmeWatts;
       if (life || n.Contains("SSD"))
@@ -519,7 +519,7 @@ namespace OpenHardwareMonitor.Hardware.Energy {
     internal static bool IsIntegrated(IHardware gpu) {
       if (gpu is Gpu.IntelGpu intel)
         return intel.IsIntegrated;
-      return PowerRules.IsIntegratedGpuName(gpu.HardwareType, gpu.Name);
+      return PowerRules.IsIntegratedGpuName(gpu.HardwareType, gpu.DefaultName);
     }
 
     private void Flatten(IHardware hardware, List<IHardware> all) {

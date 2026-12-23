@@ -270,7 +270,7 @@ namespace OpenHardwareMonitor.Hardware.Doctor {
           case HardwareType.GpuNvidia:
           case HardwareType.GpuAti:
           case HardwareType.GpuIntel:
-            if (Energy.PowerRules.IsIntegratedGpuName(h.HardwareType, h.Name))
+            if (Energy.PowerRules.IsIntegratedGpuName(h.HardwareType, h.DefaultName))
               break;
             Take(DoctorSignal.GpuTemperature, h, SensorType.Temperature, GpuTemperatures);
             Take(DoctorSignal.GpuPower, h, SensorType.Power, GpuPowers);

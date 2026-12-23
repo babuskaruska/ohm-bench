@@ -46,9 +46,9 @@ namespace OpenHardwareMonitor.GUI {
       List<string> names = new List<string>();
       try {
         foreach (IHardware hardware in computer.Hardware) {
-          if (hardware.HardwareType == HardwareType.HDD || names.Contains(hardware.Name))
+          if (hardware.HardwareType == HardwareType.HDD || names.Contains(hardware.DefaultName))
             continue;
-          names.Add(hardware.Name);
+          names.Add(hardware.DefaultName);
         }
       } catch (Exception) {
         // Best effort; the user can type it.

@@ -213,6 +213,15 @@ namespace OpenHardwareMonitor.Hardware.Health {
       "Total Bytes Written", "Host Writes", "Host Writes To Controller"
     };
 
+    /// <summary>
+    /// By the drive's own name: one the user renamed is still the same drive.
+    /// A record without it holds the name shown when it was written.
+    /// </summary>
+    private static bool IsRecordOf(DriveRecord record, IHardware drive) {
+      return record.Model != null ? record.Model == drive.DefaultName
+        : record.Name == drive.DefaultName || record.Name == drive.Name;
+    }
+
     private void Rebuild(DateTime utc) {
       indexVersion = index.Version;
       bindings.Clear();
@@ -225,15 +234,15 @@ namespace OpenHardwareMonitor.Hardware.Health {
         if (b == null)
           continue;
         string id = hardware.Identifier.ToString();
-        // The same drive in another slot keeps its history: match by name when the id is new.
+        // The same drive in another slot keeps its history: match by model when the id is new.
         DriveRecord? record = history.Find(id);
-        if (record != null && (record.Name != hardware.Name || bound.Contains(record)))
+        if (record != null && (!IsRecordOf(record, hardware) || bound.Contains(record)))
           record = null;
         if (record == null) {
           DriveRecord? byName = null;
           int matches = 0;
           foreach (DriveRecord r in history.Drives)
-            if (r.Name == hardware.Name && !bound.Contains(r)) {
+            if (IsRecordOf(r, hardware) && !bound.Contains(r)) {
               byName = r;
               matches++;
             }
@@ -250,6 +259,7 @@ namespace OpenHardwareMonitor.Hardware.Health {
         }
         record.Id = id;
         record.Name = hardware.Name;
+        record.Model = hardware.DefaultName;
         record.LastSeenUtc = utc;
         if (hardware is IDriveCapacity capacity && capacity.CapacityGigabytes.HasValue)
           record.CapacityGigabytes = capacity.CapacityGigabytes.Value;

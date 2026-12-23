@@ -650,13 +650,25 @@ namespace OpenHardwareMonitor.GUI.Modern {
         placeholderShown = dragSlot.Card.Bounds;
         placeholderTarget = placeholderShown;
         placeholderStart = double.NaN;
+        // Notes where the others are; without it the first drop index would be 0.
+        LayoutCards(true);
       }
       // Near the top or bottom edge the rack scrolls along.
       int edge = S(40);
       if (e.Y < edge || e.Y > host.ClientSize.Height - edge) {
         int step = e.Y < edge ? -S(24) : S(24);
-        int y = -host.AutoScrollPosition.Y + step;
-        host.AutoScrollPosition = new Point(0, Math.Max(0, y));
+        int before = host.AutoScrollPosition.Y;
+        host.AutoScrollPosition = new Point(0, Math.Max(0, step - before));
+        int scrolled = host.AutoScrollPosition.Y - before;
+        if (scrolled != 0) {
+          // The rack moved under the pointer: the drop index is worked out
+          // from where the modules are now, not from before the scroll.
+          placeholderShown.Offset(0, scrolled);
+          placeholderFrom.Offset(0, scrolled);
+          placeholderTarget.Offset(0, scrolled);
+          LayoutCards(false);
+          host.Invalidate();
+        }
       }
       SensorCard card = dragSlot.Card;
       card.Location = new Point(e.X - dragGrab.X, e.Y - dragGrab.Y);

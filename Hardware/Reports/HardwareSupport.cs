@@ -223,7 +223,7 @@ namespace OpenHardwareMonitor.Hardware.Reports {
       List<SupportInput> subs = new List<SupportInput>();
       foreach (IHardware sub in h.SubHardware ?? Array.Empty<IHardware>())
         subs.Add(Input(sub));
-      return new SupportInput { Type = h.HardwareType, Name = h.Name ?? "", Identifier = h.Identifier?.ToString() ?? "", Subs = subs };
+      return new SupportInput { Type = h.HardwareType, Name = h.DefaultName ?? "", Identifier = h.Identifier?.ToString() ?? "", Subs = subs };
     }
 
     public static List<PartSupport> Build(IReadOnlyList<SupportInput> parts, IReadOnlyList<CoverageRow> coverage, AccessTier tier) {

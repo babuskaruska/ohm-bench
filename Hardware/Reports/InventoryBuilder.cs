@@ -219,7 +219,7 @@ namespace OpenHardwareMonitor.Hardware.Reports {
         if (vendor < 0)
           continue;
         InventoryDevice d = new InventoryDevice(h.Name, "GPU");
-        GraphicsAdapterFacts? facts = MatchAdapter(h.Name, vendor, adapters, matched);
+        GraphicsAdapterFacts? facts = MatchAdapter(h.DefaultName, vendor, adapters, matched);
         if (facts != null)
           matched.Add(facts);
         InventoryGroup id = d.Group("Graphics card");

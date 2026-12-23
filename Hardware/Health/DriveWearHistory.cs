@@ -69,7 +69,10 @@ namespace OpenHardwareMonitor.Hardware.Health {
 
     /// <summary>The hardware identifier, such as "/nvme/0".</summary>
     public string Id;
+    /// <summary>The name shown, which the user can change.</summary>
     public string Name;
+    /// <summary>The drive's own name; null in files written up to 1.1.2.</summary>
+    public string? Model;
     public double CapacityGigabytes = double.NaN;
     public DateTime FirstSeen;
     public DateTime LastSeenUtc;
@@ -107,6 +110,7 @@ namespace OpenHardwareMonitor.Hardware.Health {
       DriveWearHistory copy = new DriveWearHistory { CreatedUtc = CreatedUtc };
       foreach (DriveRecord d in Drives) {
         DriveRecord c = new DriveRecord(d.Id, d.Name) {
+          Model = d.Model,
           CapacityGigabytes = d.CapacityGigabytes, FirstSeen = d.FirstSeen, LastSeenUtc = d.LastSeenUtc
         };
         c.Days.AddRange(d.Days);
@@ -131,6 +135,8 @@ namespace OpenHardwareMonitor.Hardware.Health {
           w.WriteStartObject();
           w.WriteString("id", d.Id);
           w.WriteString("name", d.Name);
+          if (d.Model != null)
+            w.WriteString("model", d.Model);
           HealthFile.WriteNumber(w, "capacity", d.CapacityGigabytes, 1);
           w.WriteString("firstSeen", HealthFile.Date(d.FirstSeen));
           w.WriteString("lastSeen", HealthFile.Utc(d.LastSeenUtc));
@@ -183,6 +189,7 @@ namespace OpenHardwareMonitor.Hardware.Health {
           if (id == null || history.Find(id) != null)
             continue;
           DriveRecord record = new DriveRecord(id, HealthFile.ReadString(d, "name") ?? id) {
+            Model = HealthFile.ReadString(d, "model"),
             CapacityGigabytes = HealthFile.ReadDouble(d, "capacity"),
             LastSeenUtc = HealthFile.ReadUtc(d, "lastSeen") ?? DateTime.UtcNow
           };

@@ -211,12 +211,12 @@ namespace OpenHardwareMonitor.Hardware.Stress {
           switch (h.HardwareType) {
             case HardwareType.CPU:
               if (s.Cpu.Length == 0)
-                s.Cpu = h.Name;
+                s.Cpu = h.DefaultName;
               break;
             case HardwareType.GpuNvidia:
             case HardwareType.GpuAti:
             case HardwareType.GpuIntel:
-              s.Gpus.Add(h.Name);
+              s.Gpus.Add(h.DefaultName);
               break;
             case HardwareType.Mainboard:
               if (h is IHardwareSpecs board) {
@@ -228,7 +228,7 @@ namespace OpenHardwareMonitor.Hardware.Stress {
                   else if (spec.Group == "Firmware" && spec.Label == "BIOS version") biosVersion = spec.Value;
                 }
                 string boardName = ((maker ?? "") + " " + (model ?? "")).Trim();
-                s.Board = boardName.Length > 0 ? boardName : h.Name;
+                s.Board = boardName.Length > 0 ? boardName : h.DefaultName;
                 if (biosVersion != null)
                   s.Bios = biosVendor != null ? biosVersion + " (" + biosVendor + ")" : biosVersion;
               }

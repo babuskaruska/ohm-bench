@@ -27,12 +27,14 @@ namespace OpenHardwareMonitor.GUI {
       this.settings = settings;
       this.temperatureUnit = (TemperatureUnit)settings.GetValue("TemperatureUnit",
         (int)TemperatureUnit.Celsius);
+      Modern.TemperatureText.Fahrenheit = temperatureUnit == TemperatureUnit.Fahrenheit;
     }
 
     public TemperatureUnit TemperatureUnit {
       get { return temperatureUnit; }
       set {
         this.temperatureUnit = value;
+        Modern.TemperatureText.Fahrenheit = value == TemperatureUnit.Fahrenheit;
         this.settings.SetValue("TemperatureUnit", (int)temperatureUnit);
       }
     }

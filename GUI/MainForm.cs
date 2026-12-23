@@ -889,12 +889,14 @@ namespace OpenHardwareMonitor.GUI {
       celsiusMenuItem.Checked = true;
       fahrenheitMenuItem.Checked = false;
       unitManager.TemperatureUnit = TemperatureUnit.Celsius;
+      Invalidate(true);
     }
 
     private void fahrenheitMenuItem_Click(object sender, EventArgs e) {
       celsiusMenuItem.Checked = false;
       fahrenheitMenuItem.Checked = true;
       unitManager.TemperatureUnit = TemperatureUnit.Fahrenheit;
+      Invalidate(true);
     }
 
     private void sumbitReportMenuItem_Click(object sender, EventArgs e)

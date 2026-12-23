@@ -386,7 +386,23 @@ namespace OpenHardwareMonitor.GUI.Modern {
 
     private bool Wide(int width) => width >= S(560);
 
-    private float CountsWidth => S(96) * 3;
+    private static readonly PcCheckGroup[] CountGroups = {
+      PcCheckGroup.NeedsAttention, PcCheckGroup.Fine, PcCheckGroup.NotMeasured };
+
+    /// <summary>One count's column: wide enough for its caption in any language.</summary>
+    private float CountWidth(PcCheckGroup group) {
+      int caption = TextRenderer.MeasureText(Theme.Caption(GroupTitle(group)), captionFont!, Size.Empty, Flags).Width;
+      return Math.Max(S(96), S(12) + caption + S(14));
+    }
+
+    private float CountsWidth {
+      get {
+        float width = 0;
+        foreach (PcCheckGroup group in CountGroups)
+          width += CountWidth(group);
+        return width;
+      }
+    }
 
     public int MeasureHeight(int width) {
       return Render(null, width);
@@ -416,7 +432,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       float cy = wide ? pad : y + S(14);
       float cx = wide ? width - pad - CountsWidth : pad + S(18);
       if (g != null) {
-        foreach (PcCheckGroup group in new[] { PcCheckGroup.NeedsAttention, PcCheckGroup.Fine, PcCheckGroup.NotMeasured }) {
+        foreach (PcCheckGroup group in CountGroups) {
           int n = result.Count(group);
           Color tint = n == 0 ? theme.TextTertiary : GroupColor(theme, group, group == PcCheckGroup.NeedsAttention && result.AnySerious);
           TextRenderer.DrawText(g, n.ToString(CultureInfo.CurrentCulture), countFont, new Point((int)cx, (int)cy),
@@ -426,7 +442,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
           g.FillRectangle(PaintCache.Brush(tint), cx, capY + (captionFont.Height - dot) / 2, dot, dot);
           TextRenderer.DrawText(g, Theme.Caption(GroupTitle(group)), captionFont, new Point((int)(cx + dot + S(6)), (int)capY),
             theme.TextTertiary, Flags);
-          cx += S(96);
+          cx += CountWidth(group);
         }
       }
       float bottom = wide ? Math.Max(textBottom, pad + countHeight) : y + S(14) + countHeight;
@@ -687,7 +703,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       }
       TextBlock footer = new TextBlock(theme, TextBlock.Role.Caption,
         TrF("Checked {0} in {1} s  ·  verdicts from the PC health report and a few live readings",
-          result.CreatedUtc.ToLocalTime().ToString(Tr("d MMM, HH:mm"), CultureInfo.CurrentCulture),
+          result.CreatedUtc.ToLocalTime().ToString(Tr("d MMM, HH:mm"), EnergyText.DateCulture),
           Math.Max(0.1, result.Milliseconds / 1000).ToString("0.0", CultureInfo.CurrentCulture)));
       Add(footer, w => footer.MeasureHeight(w), 16);
       AddButton("Close", ButtonKind.Primary, Close);
@@ -921,11 +937,14 @@ namespace OpenHardwareMonitor.GUI.Modern {
       return (Tr("No measurable change"), T.TextTertiary, true);
     }
 
-    private static string Deg(double v) => v.ToString("0", CultureInfo.CurrentCulture) + " °C";
+    /// <summary>A reading, or how far above the room it is.</summary>
+    private static string Deg(double v, bool aboveRoom) =>
+      aboveRoom ? "+" + TemperatureText.FormatDifference(v) : TemperatureText.Format(v);
 
     private static string Signed(double v) {
-      double r = Math.Round(v);
-      return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.Abs(r).ToString("0", CultureInfo.CurrentCulture) + " °C";
+      double r = Math.Round(TemperatureText.Difference(v));
+      return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.Abs(r).ToString("0", CultureInfo.CurrentCulture) + " " +
+        TemperatureText.Unit;
     }
 
     private const int MaxRows = 6;
@@ -961,8 +980,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
         Color heroColor = lead.Change <= -MaintenanceComparison.Threshold ? T.Signal
           : lead.Change >= MaintenanceComparison.Threshold ? T.Warm : T.Text;
         string number = Signed(lead.Change);
-        int unitAt = number.LastIndexOf(" °C", StringComparison.Ordinal);
-        y += Hero(g, pad, y, inner, number.Substring(0, unitAt), "°C", caption, heroColor);
+        int unitAt = number.LastIndexOf(' ');
+        y += Hero(g, pad, y, inner, number.Substring(0, unitAt), TemperatureText.Unit, caption, heroColor);
         y += S(12);
       } else {
         // Progress towards the first comparison.
@@ -1015,10 +1034,9 @@ namespace OpenHardwareMonitor.GUI.Modern {
             int vy = y + (row - ValueFont!.Height) / 2;
             Write(g, r.ComponentName + "  ·  " + MaintenanceComparison.BandText(r.Band), RowFont,
               new Rectangle(pad, ty, labelWidth - S(8), RowFont.Height), T.TextSecondary);
-            string over = r.AboveRoom ? "+" : "";
-            TextRight(g, over + Deg(r.Before), ValueFont, pad + labelWidth + colBefore, vy, T.TextSecondary);
+            TextRight(g, Deg(r.Before, r.AboveRoom), ValueFont, pad + labelWidth + colBefore, vy, T.TextSecondary);
             if (r.Ready) {
-              TextRight(g, over + Deg(r.After), ValueFont, pad + labelWidth + colBefore + colAfter, vy, T.Text);
+              TextRight(g, Deg(r.After, r.AboveRoom), ValueFont, pad + labelWidth + colBefore + colAfter, vy, T.Text);
               Color ch = r.Change <= -MaintenanceComparison.Threshold ? T.Signal
                 : r.Change >= MaintenanceComparison.Threshold ? T.Warm : T.TextTertiary;
               TextRight(g, Signed(r.Change), ValueFont, pad + table, vy, ch);

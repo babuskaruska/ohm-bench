@@ -323,7 +323,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       ToolStripMenuItem automatic = new ToolStripMenuItem(service.DescribeSensor(null, load)) {
         Checked = effect.SensorId == null
       };
-      automatic.Click += delegate { editor.Apply(effect.WithSensor(null)); };
+      automatic.Click += delegate { editor.Apply(editor.Effect.WithSensor(null)); BindEditor(); };
       menu.Items.Add(automatic);
       string? hardware = null;
       foreach (LightingSensorChoice choice in service.GetSensorChoices(load)) {
@@ -396,8 +396,11 @@ namespace OpenHardwareMonitor.GUI.Modern {
     protected override void OnVisibleChanged(EventArgs e) {
       base.OnVisibleChanged(e);
       service.PreviewActive = Visible;
-      if (Visible)
+      if (Visible) {
         RefreshState();
+        if (editor.Visible)
+          BindEditor();   // the temperature unit may have changed in the settings
+      }
       UpdateAnimation();
     }
 

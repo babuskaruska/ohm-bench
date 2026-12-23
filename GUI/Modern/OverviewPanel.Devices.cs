@@ -50,7 +50,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
         .Where(s => s.SensorType == SensorType.Load && !s.IsDefaultHidden &&
           s.DefaultName.StartsWith("D3D ", StringComparison.Ordinal) && HasValue(s))
         .OrderBy(s => s.Index).Take(6))
-        model.Rows.Add(new CardMetric(EngineLabel(engine.Name),
+        model.Rows.Add(new CardMetric(
+          engine.Name == engine.DefaultName ? EngineLabel(engine.Name) : engine.Name,
           Percent(engine.Value), fraction: engine.Value / 100));
     }
 
@@ -261,14 +262,14 @@ namespace OpenHardwareMonitor.GUI.Modern {
 
       foreach (ISensor rail in sensors.Where(s => s.SensorType == SensorType.Voltage &&
         HasValue(s))) {
-        float? nominal = NominalVoltage(rail.Name);
+        float? nominal = NominalVoltage(rail.DefaultName);
         Severity severity = Severity.Normal;
         if (nominal.HasValue && nominal.Value > 3.0f) {
           float deviation = Math.Abs(rail.Value!.Value - nominal.Value) / nominal.Value;
           severity = deviation > 0.05f ? Severity.Hot : deviation > 0.03f ? Severity.Warm :
             Severity.Normal;
         }
-        ISensor? current = Find(sensors, SensorType.Current, rail.Name);
+        ISensor? current = Find(sensors, SensorType.Current, rail.DefaultName);
         string text = Volts(rail.Value);
         if (HasValue(current))
           text += "  ·  " + current!.Value!.Value.ToString("F1", CultureInfo.CurrentCulture) + " A";

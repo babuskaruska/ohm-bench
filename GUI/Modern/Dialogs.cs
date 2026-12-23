@@ -17,8 +17,6 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Net;
-using System.Net.Sockets;
 using System.Windows.Forms;
 using OpenHardwareMonitor.Collections;
 using OpenHardwareMonitor.Hardware;
@@ -234,14 +232,10 @@ namespace OpenHardwareMonitor.GUI.Modern {
         : server.GetUrl("localhost", value, false);
     }
 
+    /// <summary>The adapter with a way out comes first: a PC with WSL or
+    /// Hyper-V also has addresses no other device can reach.</summary>
     private static string GetLocalAddress() {
-      try {
-        foreach (IPAddress ip in Dns.GetHostEntry(Dns.GetHostName()).AddressList)
-          if (ip.AddressFamily == AddressFamily.InterNetwork && !IPAddress.IsLoopback(ip))
-            return ip.ToString();
-      } catch (SocketException) {
-      }
-      return "localhost";
+      return MainForm.LocalLanAddress() ?? "localhost";
     }
   }
 

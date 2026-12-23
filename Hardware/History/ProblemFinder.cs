@@ -230,7 +230,7 @@ namespace OpenHardwareMonitor.Hardware.History {
         int gpuSeries = 0;
         foreach (HistorySeriesInfo s in series)
           if (s.Part == "gpu" && s.SensorType == SensorType.Temperature &&
-            s.Name.IndexOf("hot", StringComparison.OrdinalIgnoreCase) < 0)
+            !s.HotSpot)
             gpuSeries++;
         List<ProblemFinding> found = new List<ProblemFinding>();
         foreach (HistorySeriesInfo s in series) {
@@ -322,7 +322,7 @@ namespace OpenHardwareMonitor.Hardware.History {
           lead = a;
       bool warmer = lead.Change > 0;
       string who = HistoryText.PartName(s.Part, s.Name, true);
-      bool hotSpot = s.Name.IndexOf("hot", StringComparison.OrdinalIgnoreCase) >= 0;
+      bool hotSpot = s.HotSpot;
       if (hotSpot)
         who = TrF("{0} hot spot", who);
       string sentence;

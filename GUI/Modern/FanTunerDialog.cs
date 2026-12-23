@@ -240,9 +240,10 @@ namespace OpenHardwareMonitor.GUI.Modern {
             : Tr("First your current setting is watched under the load until the temperature settles. Then the fan runs " +
               "at full speed, then slower in steps.")) +
           "\n•  " + TrF("The run stops at once, ends the load and gives the fan its previous setting back if a temperature " +
-            "comes within 5 °C of its limit (processor {0:0} °C, graphics card 90 °C, its hot spot 105 °C), " +
+            "comes within {0} of its limit (processor {1}, graphics card {2}, its hot spot {3}), " +
             "a reading is lost, the fan stops, something else changes the fan, or you cancel. The fan watchdog keeps watching throughout.",
-            host.CpuLimit) +
+            TemperatureText.FormatDifference(5), TemperatureText.Format(host.CpuLimit), TemperatureText.Format(90),
+            TemperatureText.Format(105)) +
           "\n•  " + Tr("Nothing is applied until you confirm the result, and your previous setting can be put back with one click.");
         if (testLoad && graphics)
           text += "\n•  " + Tr("The test load runs the stress test's graphics card test at a moderate level (the card works about " +
@@ -310,7 +311,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       List<string> parts = new List<string> { progress.Description };
       parts.Add(TrF("{0} of about {1}", Clock(progress.ElapsedSeconds), Clock(progress.EstimatedSeconds)));
       if (progress.Temperature.HasValue)
-        parts.Add(progress.Temperature.Value.ToString("0.0", c) + " °C");
+        parts.Add(TemperatureText.Format(progress.Temperature.Value, "0.0"));
       if (progress.Rpm.HasValue)
         parts.Add(progress.Rpm.Value.ToString("N0", c) + " RPM");
       status!.Value = string.Join("  ·  ", parts);
@@ -337,14 +338,17 @@ namespace OpenHardwareMonitor.GUI.Modern {
         TunerComparison comparison = Add(new TunerComparison { Height = Px(230) });
         comparison.SetResult(result, curveBefore);
         List<string> lines = new List<string>();
-        lines.Add(TrF("The curve keeps {0:0} °C with {1:0} °C to spare under the load of the run ({2}). " +
-          "A heavier load gets more cooling: the curve reaches full speed at {3:0} °C.",
-          plan.Target, plan.Margin, result.LoadDescription, plan.Curve.Points[plan.Curve.Points.Count - 1].Temperature));
+        lines.Add(TrF("The curve keeps {0} with {1} to spare under the load of the run ({2}). " +
+          "A heavier load gets more cooling: the curve reaches full speed at {3}.",
+          TemperatureText.Format(plan.Target), TemperatureText.FormatDifference(plan.Margin), result.LoadDescription,
+          TemperatureText.Format(plan.Curve.Points[plan.Curve.Points.Count - 1].Temperature)));
         if (result.Before != null && result.BeforePredicted != null)
-          lines.Add(TrF("Check of the model: it puts your setting at {0:0.0} °C; measured {1:0.0} °C.",
-            result.BeforePredicted.Temperature, result.Before.Temperature));
+          lines.Add(TrF("Check of the model: it puts your setting at {0}; measured {1}.",
+            TemperatureText.Format(result.BeforePredicted.Temperature, "0.0"),
+            TemperatureText.Format(result.Before.Temperature, "0.0")));
         if (result.Model != null)
-          lines.Add(TrF("Model: {0}; fit uncertainty about {1:0.0} °C.", result.Model.Name, result.Model.RmsError));
+          lines.Add(TrF("Model: {0}; fit uncertainty about {1}.", result.Model.Name,
+            TemperatureText.FormatDifference(result.Model.RmsError, "0.0")));
         lines.AddRange(plan.Notes);
         Add(new TunerText(string.Join("\n", lines.Select(l => "•  " + l))));
         steps = Add(new TunerSteps());
@@ -587,7 +591,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
         Font = Theme.FigureFont(DeviceDpi, 12f)
       };
       void Update() {
-        value.Text = current.ToString("0", CultureInfo.CurrentCulture) + " °C";
+        value.Text = TemperatureText.Format(current);
         AccessibleName = TrF("Target {0}", value.Text);
         less.Enabled = current > minimum;
         more.Enabled = current < maximum;

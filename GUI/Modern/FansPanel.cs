@@ -242,9 +242,9 @@ namespace OpenHardwareMonitor.GUI.Modern {
         : (single
           ? TrF("The speed of {0} will change for about 15 seconds, to find its speed sensor.", controls[0].Name)
           : Tr("The speed of each fan in turn will change for about 15 seconds per fan, to find its speed sensor."));
-      text += "\n\n" + Tr("Afterwards each fan returns to its previous setting. If a processor or " +
-        "graphics temperature passes 80 °C, or anything unexpected happens, the fan goes " +
-        "back to automatic control at once. You can cancel at any time.") +
+      text += "\n\n" + TrF("Afterwards each fan returns to its previous setting. If a processor or " +
+        "graphics temperature passes {0}, or anything unexpected happens, the fan goes " +
+        "back to automatic control at once. You can cancel at any time.", TemperatureText.Format(80)) +
         "\n\n" + Tr("For accurate results, close demanding programs first.");
       if (!Ask(text, Tr("Detect and calibrate fans"), Tr("Start")))
         return;

@@ -13,6 +13,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using OpenHardwareMonitor.Hardware.Health;
@@ -103,7 +104,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
       if (next == signature)
         return;
       signature = next;
-      AccessibleDescription = value == null || value.Count == 0 ? Tr("Nothing unusual.") : b.ToString();
+      AccessibleDescription = value == null || value.Count == 0 ? Tr("Nothing unusual.")
+        : string.Join(" ", value.Select(a => HistoryText.Anomaly(a, useFahrenheit)));
       Changed();
     }
 

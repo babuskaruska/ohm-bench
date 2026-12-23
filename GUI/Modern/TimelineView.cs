@@ -381,7 +381,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       int railTop = -1;
       foreach (TimelineEvent e in shown) {
         DateTime local = e.TimeUtc.ToLocalTime();
-        string m = local.ToString("MMMM yyyy", c);
+        string m = local.ToString("MMMM yyyy", EnergyText.DateCulture);
         if (m != month) {
           month = m;
           y += S(6);
@@ -396,7 +396,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
         if (g != null && InView(clip, y, row)) {
           // The rail first, through the row (not past the last one of a month), then the box over it.
           bool last = shown.IndexOf(e) == shown.Count - 1 ||
-            shown[shown.IndexOf(e) + 1].TimeUtc.ToLocalTime().ToString("MMMM yyyy", c) != month;
+            shown[shown.IndexOf(e) + 1].TimeUtc.ToLocalTime().ToString("MMMM yyyy", EnergyText.DateCulture) != month;
           Rail(g, railX, y == railTop ? y + S(8) : y, last ? y + S(14) : y + row);
           Row(g, e, local, y, width, dateWidth, railX, textX, row);
         }
@@ -423,7 +423,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       int textX, int row) {
       CultureInfo c = CultureInfo.CurrentCulture;
       // Date and time on the left, right-aligned against the rail.
-      string day = local.ToString(Tr("d MMM"), c);
+      string day = local.ToString(Tr("d MMM"), EnergyText.DateCulture);
       string time = local.ToString("t", c);
       Size daySize = TextRenderer.MeasureText(day, titleFont!, Size.Empty, Flags);
       TextRenderer.DrawText(g, day, titleFont, new Point(dateWidth - daySize.Width, y + S(4)), theme.Text, Flags);

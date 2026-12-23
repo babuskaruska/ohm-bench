@@ -291,6 +291,23 @@ namespace OpenHardwareMonitor.Tests {
     }
 
     [Fact]
+    public void ARenamedHotSpotIsStillAHotSpot() {
+      LongHistoryCatalog catalog = new LongHistoryCatalog();
+      HistorySeriesInfo info = catalog.GetOrAdd("/nvidiagpu/0/temperature/1", T0);
+      info.Name = "Videokaardi kuumim koht";
+      info.HotSpot = true;
+      byte[] saved = catalog.ToBytes();
+      Assert.True(LongHistoryCatalog.Parse(saved).Find(info.Id)!.HotSpot);
+
+      // A file from before the mark existed goes by the name.
+      info.Name = "GPU Hot Spot";
+      string old = System.Text.Encoding.UTF8.GetString(catalog.ToBytes());
+      old = System.Text.RegularExpressions.Regex.Replace(old, "\"hotspot\":\\s*true,\\s*", "");
+      Assert.DoesNotContain("hotspot", old);
+      Assert.True(LongHistoryCatalog.Parse(System.Text.Encoding.UTF8.GetBytes(old)).Find(info.Id)!.HotSpot);
+    }
+
+    [Fact]
     public void QuartersLostInACrashAreRebuiltFromMinutes() {
       var r = Recorder();
       for (int i = 0; i < 20 * 60; i++) {

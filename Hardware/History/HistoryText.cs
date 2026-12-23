@@ -163,7 +163,7 @@ namespace OpenHardwareMonitor.Hardware.History {
     public static string Anomaly(TemperatureAnomaly a, bool fahrenheit) {
       string who = PartName(a.Part, a.Name, true);
       if (a.Part == "cpu" || a.Part == "gpu") {
-        if (a.Name.IndexOf("hot", StringComparison.OrdinalIgnoreCase) >= 0)
+        if (a.HotSpot)
           who = TrF("{0} (hot spot)", who);
       }
       return TrF("{0} ran {1} warmer than usual at {2} in the last day: {3} against a usual {4} over {5}.", who,

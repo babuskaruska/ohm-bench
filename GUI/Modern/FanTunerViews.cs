@@ -105,8 +105,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
       target = targetTemperature;
       if (value != null && value.SeriesCount > 0) {
         FanTunerPoint last = value.SeriesAt(value.SeriesCount - 1);
-        AccessibleDescription = TrF("{0:0.0} °C at {1:0} %, after {2:0} s",
-          last.Temperature, last.Duty, last.Seconds);
+        AccessibleDescription = TrF("{0} at {1:0} %, after {2:0} s",
+          TemperatureText.Format(last.Temperature, "0.0"), last.Duty, last.Seconds);
       }
       Invalidate();
     }
@@ -142,7 +142,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       for (float t = low; t <= high + 0.01f; t += every) {
         float y = YOfT(t);
         g.DrawLine(grid, plot.Left, y, plot.Right, y);
-        Label(g, Number(t, "0") + "°", CaptionFont, new Rectangle(0, (int)(y - CaptionFont.Height / 2f),
+        Label(g, TemperatureText.Scale(t), CaptionFont, new Rectangle(0, (int)(y - CaptionFont.Height / 2f),
           (int)(plot.Left - S(6)), CaptionFont.Height), Theme.TextTertiary, TextFormatFlags.Right);
       }
       for (int d = 0; d <= 100; d += 50) {
@@ -204,7 +204,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
         float y = YOfT(target);
         using (Pen pen = new Pen(Theme.TextSecondary, Math.Max(1f, S(1))) { DashStyle = DashStyle.Dash })
           g.DrawLine(pen, plot.Left, y, plot.Right, y);
-        Label(g, Theme.Caption(Tr("Target") + " ") + Number(target, "0") + " °C", CaptionFont,
+        Label(g, Theme.Caption(Tr("Target") + " ") + TemperatureText.Format(target), CaptionFont,
           new Rectangle((int)(plot.Left + S(6)), (int)(y - CaptionFont.Height - S(3)), (int)S(160), CaptionFont.Height),
           Theme.TextSecondary);
       }
@@ -260,7 +260,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
         string name = o.IsBaseline ? Tr("Your setting") : TrF("Step {0}", (++step).ToString(CultureInfo.CurrentCulture));
         string duty = float.IsFinite(o.Duty) ? Number(o.Duty, "0") + " %" : Tr("automatic");
         string rpm = o.Rpm.HasValue ? Number(o.Rpm.Value, "N0") + " RPM" : "–";
-        string temp = (o.Settled ? "" : "≈ ") + Number(o.SteadyTemperature, "0.0") + " °C";
+        string temp = (o.Settled ? "" : "≈ ") + TemperatureText.Format(o.SteadyTemperature, "0.0");
         string[] cells = { name, duty, rpm, temp };
         for (int i = 0; i < cells.Length; i++) {
           Rectangle r = new Rectangle((int)(columns[i] * w), (int)y, (int)((columns[i + 1] - columns[i]) * w), (int)S(24));
@@ -333,9 +333,10 @@ namespace OpenHardwareMonitor.GUI.Modern {
         Label(g, Tr("Not measured"), FigureFont, new Rectangle(x, (int)y, w, FigureFont.Height), Theme.TextTertiary);
         return;
       }
-      Label(g, Number(p.Temperature, "0.0"), DisplayFont, new Rectangle(x, (int)y, w, DisplayFont.Height), Theme.Text);
-      Size big = TextRenderer.MeasureText(g, Number(p.Temperature, "0.0"), DisplayFont, Size.Empty, Flags);
-      Label(g, "°C", BodyFont, new Rectangle(x + big.Width + (int)S(3), (int)(y + DisplayFont.Height - BodyFont.Height - S(4)),
+      string figure = Number((float)TemperatureText.Value(p.Temperature), "0.0");
+      Label(g, figure, DisplayFont, new Rectangle(x, (int)y, w, DisplayFont.Height), Theme.Text);
+      Size big = TextRenderer.MeasureText(g, figure, DisplayFont, Size.Empty, Flags);
+      Label(g, TemperatureText.Unit, BodyFont, new Rectangle(x + big.Width + (int)S(3), (int)(y + DisplayFont.Height - BodyFont.Height - S(4)),
         (int)S(30), BodyFont.Height), Theme.TextTertiary);
       y += DisplayFont.Height + S(6);
       Row(g, x, ref y, w, Tr("Duty"), float.IsFinite(p.Duty) ? Number(p.Duty, "0") + " %" : Tr("automatic"));
@@ -381,7 +382,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       float XOf(float t) => plot.Left + (Math.Clamp(t, low, high) - low) / (high - low) * plot.Width;
       float YOf(float d) => plot.Bottom - Math.Clamp(d, 0, 100) / 100f * plot.Height;
       for (float t = 40; t <= 80; t += 20)
-        Label(g, Number(t, "0") + "°", CaptionFont, new Rectangle((int)(XOf(t) - S(16)), (int)(plot.Bottom + S(5)), (int)S(32),
+        Label(g, TemperatureText.Scale(t), CaptionFont, new Rectangle((int)(XOf(t) - S(16)), (int)(plot.Bottom + S(5)), (int)S(32),
           CaptionFont.Height), Theme.TextTertiary, TextFormatFlags.HorizontalCenter);
       for (int d = 0; d <= 100; d += 50)
         Label(g, d.ToString(CultureInfo.CurrentCulture), CaptionFont, new Rectangle((int)bounds.X, (int)(YOf(d) - CaptionFont.Height / 2f),

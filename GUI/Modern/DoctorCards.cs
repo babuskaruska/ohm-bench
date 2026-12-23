@@ -166,7 +166,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       int top = y;
       int timeWidth = Measure("00 Mmm 00:00", ValueFont!).Width + S(16);
       y += S(7);
-      string when = incident.TimeUtc.ToLocalTime().ToString("d MMM HH:mm", Ui);
+      string when = incident.TimeUtc.ToLocalTime().ToString(Tr("d MMM, HH:mm"), EnergyText.DateCulture);
       bool restart = incident.Kind == CrashEventKind.StopError || incident.Kind == CrashEventKind.UnexpectedRestart;
       if (g != null) {
         Rule(g, top, x, x + width);
@@ -254,7 +254,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
             t.LoadPercent.Value >= PsuThresholds.HighLoadPercent ? T.Warm : T.Signal);
         if (t.Temperature.HasValue)
           fy += Fact(g, fx, fy, fw, Tr("Temperature") + (t.TemperatureName != null ? " (" + t.TemperatureName + ")" : ""),
-            t.Temperature.Value.ToString("0", Ui) + " °C", T.Text);
+            TemperatureText.Format(t.Temperature.Value), T.Text);
         if (t.FanRpm.HasValue)
           fy += Fact(g, fx, fy, fw, Tr("Fan"), t.FanRpm.Value < 1 ? Tr("stopped") : t.FanRpm.Value.ToString("#,0", Ui) + " rpm", T.Text);
         fy += S(10);

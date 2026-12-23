@@ -610,6 +610,10 @@ namespace OpenHardwareMonitor.GUI.Modern {
       TextRenderer.DrawText(g, Theme.Caption(Tr("Parts")), captionFont, new Point(b.Left, y), theme.TextTertiary, Flags);
       y += captionFont!.Height + S(8);
       int row = Math.Max(S(24), figureFont!.Height + S(6));
+      // One column for the state words, as wide as the longest in this language.
+      int words = S(64);
+      foreach (HeatState state in Enum.GetValues<HeatState>())
+        words = Math.Max(words, S(12) + TextRenderer.MeasureText(Theme.Caption(ThermalHeat.Word(state)), smallFont, Size.Empty, Flags).Width);
       for (int pass = 3; pass >= 0; pass--) {
         for (int i = 0; i < layout!.Parts.Count; i++) {
           ThermalMapPart part = layout.Parts[i];
@@ -628,7 +632,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
           int right = b.Right;
           TextRenderer.DrawText(g, word, smallFont, new Point(right - wordSize.Width, y + (row - wordSize.Height) / 2),
             theme.TextTertiary, Flags);
-          right -= S(64);
+          right -= words;
           TextRenderer.DrawText(g, value, figureFont, new Point(right - valueSize.Width, y + (row - valueSize.Height) / 2),
             readings[i].State == HeatState.Unknown ? theme.TextTertiary : theme.Text, Flags);
           TextRenderer.DrawText(g, part.Name, bodyFont, new Rectangle(b.Left + dot + S(8), y, right - valueSize.Width -

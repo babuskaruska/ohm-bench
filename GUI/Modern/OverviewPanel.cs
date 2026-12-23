@@ -971,7 +971,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
 
       foreach (ISensor voltage in voltages) {
         bool core = Contains(voltage.DefaultName, "VCore");
-        float? nominal = NominalVoltage(voltage.Name);
+        float? nominal = NominalVoltage(voltage.DefaultName);
         if (!core && !nominal.HasValue)
           continue;
         Severity severity = Severity.Normal;

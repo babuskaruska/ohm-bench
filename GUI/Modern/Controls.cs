@@ -179,6 +179,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       knob.Set(0);
       Cursor = Cursors.Hand;
       AccessibleRole = AccessibleRole.CheckButton;
+      AccessibleDescription = Tr("Off");
       Size = GetPreferredSize(Size.Empty);
     }
 
@@ -573,6 +574,17 @@ namespace OpenHardwareMonitor.GUI.Modern {
       ValueCommitted?.Invoke(this, EventArgs.Empty);
     }
 
+    protected override void OnMouseCaptureChanged(EventArgs e) {
+      base.OnMouseCaptureChanged(e);
+      // Capture lost mid-drag (a window popped up): the button's release will
+      // not arrive here, so the drag ends now and keeps what was chosen.
+      if (dragging && !Capture) {
+        dragging = false;
+        grow.Set(0);
+        ValueCommitted?.Invoke(this, EventArgs.Empty);
+      }
+    }
+
     protected override bool IsInputKey(Keys keyData) {
       switch (keyData) {
         case Keys.Left:
@@ -635,8 +647,15 @@ namespace OpenHardwareMonitor.GUI.Modern {
         TextAlign = HorizontalAlignment.Right
       };
       box.TextChanged += delegate { OnTextChanged(EventArgs.Empty); };
-      box.HandleCreated += delegate { ApplyPlaceholder(); };
-      box.GotFocus += delegate { Invalidate(); };
+      box.HandleCreated += delegate {
+        ApplyPlaceholder();
+        box.AccessibleName = AccessibleName;
+      };
+      box.GotFocus += delegate {
+        // A screen reader reads the text box inside, not this well.
+        box.AccessibleName = AccessibleName;
+        Invalidate();
+      };
       box.LostFocus += delegate { Invalidate(); };
       Controls.Add(box);
       Cursor = Cursors.IBeam;

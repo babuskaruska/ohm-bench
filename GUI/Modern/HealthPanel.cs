@@ -164,6 +164,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
         card.Visible = !mapView;
       foreach (HealthBlock block in extras)
         block.Visible = !mapView;
+      foreach (HealthBlock block in tops)
+        block.Visible = !mapView;
       stateCard.Visible = !mapView && shown.Contains(stateCard);
       footer.Visible = !mapView && shown.Contains(footer);
     }
@@ -401,6 +403,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       tops.Clear();
       foreach (HealthBlock block in blocks) {
         block.Theme = theme;
+        block.Visible = !mapView;
         if (block.Parent != scroller)
           scroller.Controls.Add(block);
         tops.Add(block);

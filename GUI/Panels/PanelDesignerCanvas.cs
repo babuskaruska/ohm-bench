@@ -300,7 +300,6 @@ namespace OpenHardwareMonitor.GUI.Panels {
             top = SnapValue(r.Top + canvas.Y - downCanvas.Y);
           if (handle == 4 || handle == 5 || handle == 6)
             bottom = SnapValue(r.Bottom + canvas.Y - downCanvas.Y);
-          // Gauges stay round with Shift.
           const float min = 4;
           if (right - left < min) {
             if (handle == 0 || handle == 6 || handle == 7) left = right - min; else right = left + min;
@@ -308,14 +307,16 @@ namespace OpenHardwareMonitor.GUI.Panels {
           if (bottom - top < min) {
             if (handle == 0 || handle == 1 || handle == 2) top = bottom - min; else bottom = top + min;
           }
+          // Gauges stay round with Shift; the side opposite the handle stays put.
+          if ((ModifierKeys & Keys.Shift) != 0) {
+            float side = Math.Max(right - left, bottom - top);
+            if (handle == 0 || handle == 6 || handle == 7) left = right - side; else right = left + side;
+            if (handle == 0 || handle == 1 || handle == 2) top = bottom - side; else bottom = top + side;
+          }
           primary.X = left;
           primary.Y = top;
           primary.W = right - left;
           primary.H = bottom - top;
-          if ((ModifierKeys & Keys.Shift) != 0) {
-            float side = Math.Max(primary.W, primary.H);
-            primary.W = primary.H = side;
-          }
           changed = true;
           designer.LiveChange();
           break;

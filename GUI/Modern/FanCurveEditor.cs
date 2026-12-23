@@ -238,12 +238,12 @@ namespace OpenHardwareMonitor.GUI.Modern {
         EditableSource s = sources[i];
         List<string> badges = new List<string>();
         if (s.Offset != 0)
-          badges.Add(s.Offset.ToString("+0;−0", CultureInfo.CurrentCulture) + "°");
+          badges.Add(TemperatureText.Difference(s.Offset).ToString("+0;−0", CultureInfo.CurrentCulture) + "°");
         if (combine == FanCurveCombine.Weighted)
           badges.Add("×" + s.Weight.ToString("0.#", CultureInfo.CurrentCulture));
         float? reading = Reading(i);
         chips.Add(new FanCurveSourceBar.Chip(NameOf(i, false), badges.Count > 0 ? string.Join(" ", badges) : null,
-          reading.HasValue ? reading.Value.ToString("0", CultureInfo.CurrentCulture) + " °C" : null));
+          reading.HasValue ? TemperatureText.Format(reading.Value) : null));
       }
       bar.CanAdd = sources.Count < FanCurve.MaxSources;
       bar.SetChips(chips, selectedSource);
@@ -371,7 +371,11 @@ namespace OpenHardwareMonitor.GUI.Modern {
     }
 
     private string HysteresisText() {
-      return TrF("Hysteresis {0} °C", hysteresis.ToString("0", CultureInfo.CurrentCulture));
+      return HysteresisText(hysteresis);
+    }
+
+    private static string HysteresisText(float celsius) {
+      return TrF("Hysteresis {0}", TemperatureText.FormatDifference(celsius));
     }
 
     protected override void OnEnabledChanged(EventArgs e) {
@@ -447,7 +451,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
     }
 
     private static IEnumerable<(string, float)> Degrees(params float[] values) {
-      return values.Select(v => (v == 0 ? Tr("None") : v.ToString("+0;−0", CultureInfo.CurrentCulture) + " °C", v));
+      return values.Select(v => (v == 0 ? Tr("None") : TemperatureText.FormatDifference(v, "+0;−0"), v));
     }
 
     private static IEnumerable<(string, float)> Percent(params float[] values) {
@@ -527,7 +531,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
     private int HysteresisTextWidth {
       get {
         EnsureFonts();
-        return TextRenderer.MeasureText(TrF("Hysteresis {0} °C", "10"), smallFont!, Size.Empty, Flags).Width;
+        return TextRenderer.MeasureText(HysteresisText(10), smallFont!, Size.Empty, Flags).Width;
       }
     }
 
@@ -875,7 +879,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
         return;
       }
       PointF p = points[selected];
-      AccessibleDescription = TrF("Point {0} of {1}: {2:0} °C, {3:0} %", selected + 1, points.Count, p.X, p.Y);
+      AccessibleDescription = TrF("Point {0} of {1}: {2}, {3:0} %", selected + 1, points.Count,
+        TemperatureText.Format(p.X), p.Y);
     }
 
     protected override void OnMouseDown(MouseEventArgs e) {
@@ -1093,7 +1098,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
           float x = XOf(t);
           g.DrawLine(grid, x, plot.Top, x, plot.Bottom);
           if (t % (every * 2) == 0)
-            TextRenderer.DrawText(g, t.ToString("0", CultureInfo.CurrentCulture) + "°", RegularFont,
+            TextRenderer.DrawText(g, TemperatureText.Scale(t), RegularFont,
               new Rectangle((int)(x - S(20)), (int)(plot.Bottom + S(5)), (int)S(40), RegularFont.Height),
               Theme.TextTertiary, TextFlags | TextFormatFlags.HorizontalCenter);
         }
@@ -1177,8 +1182,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
           g.FillEllipse(ring, x - r - S(1.5f), y - r - S(1.5f), 2 * (r + S(1.5f)), 2 * (r + S(1.5f)));
         using (SolidBrush brush = new SolidBrush(Theme.Warm))
           g.FillEllipse(brush, x - r, y - r, 2 * r, 2 * r);
-        string label = string.Format(CultureInfo.CurrentCulture, "{0:0} °C → {1:0} %",
-          liveTemperature.Value, duty);
+        string label = string.Format(CultureInfo.CurrentCulture, "{0} → {1:0} %",
+          TemperatureText.Format(liveTemperature.Value), duty);
         Size size = TextRenderer.MeasureText(g, label, SemiboldFont, Size.Empty, TextFlags);
         float lx = Math.Clamp(x + S(6), plot.Left + S(4), plot.Right - size.Width - S(4));
         TextRenderer.DrawText(g, label, SemiboldFont, new Point((int)lx, (int)(plot.Top + S(4))),
@@ -1198,7 +1203,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       int shown = dragging >= 0 ? dragging : Focused ? selected : -1;
       if (shown >= 0 && shown < points.Count) {
         PointF p = points[shown];
-        string label = string.Format(CultureInfo.CurrentCulture, "{0:0} °C, {1:0} %", p.X, p.Y);
+        string label = string.Format(CultureInfo.CurrentCulture, "{0}, {1:0} %", TemperatureText.Format(p.X), p.Y);
         Size size = TextRenderer.MeasureText(g, label, SemiboldFont, Size.Empty, TextFlags);
         RectangleF chip = new RectangleF(0, 0, size.Width + S(12), size.Height + S(6));
         chip.X = Math.Clamp(XOf(p.X) - chip.Width / 2, plot.Left, plot.Right - chip.Width);

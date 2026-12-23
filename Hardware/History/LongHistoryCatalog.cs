@@ -38,6 +38,14 @@ namespace OpenHardwareMonitor.Hardware.History {
     /// <summary>The sensor's name when it was last seen (it may have been renamed since).</summary>
     public string Name { get; internal set; } = "";
     public string HardwareName { get; internal set; } = "";
+
+    /// <summary>A graphics card's hot spot. Known from the sensor's own name, so a rename does not change it.</summary>
+    public bool HotSpot { get; internal set; }
+
+    internal static bool IsHotSpot(string name) {
+      return name.IndexOf("hot", StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
     public SensorType SensorType { get; internal set; }
     public int Decimals { get; internal set; } = 1;
 
@@ -126,6 +134,7 @@ namespace OpenHardwareMonitor.Hardware.History {
           w.WriteNumber("id", s.Id);
           w.WriteString("sensor", s.Sensor);
           w.WriteString("name", s.Name);
+          w.WriteBoolean("hotspot", s.HotSpot);
           w.WriteString("hardware", s.HardwareName);
           w.WriteString("type", s.SensorType.ToString());
           w.WriteNumber("decimals", s.Decimals);
@@ -159,6 +168,9 @@ namespace OpenHardwareMonitor.Hardware.History {
               continue;
             HistorySeriesInfo info = new HistorySeriesInfo(id, sensor) {
               Name = HealthFile.ReadString(e, "name") ?? "",
+              // Files written before 1.1.3 have no mark; there the name decides.
+              HotSpot = e.TryGetProperty("hotspot", out JsonElement hot) ? hot.ValueKind == JsonValueKind.True
+                : HistorySeriesInfo.IsHotSpot(HealthFile.ReadString(e, "name") ?? ""),
               HardwareName = HealthFile.ReadString(e, "hardware") ?? "",
               SensorType = Enum.TryParse(HealthFile.ReadString(e, "type"), out SensorType type) ? type
                 : SensorType.Temperature,

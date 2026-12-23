@@ -238,7 +238,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       report = value;
       fullAccess = hasFullAccess;
       AccessibleName = Tr("Throttling");
-      string next = Signature(value) + hasFullAccess;
+      string next = Signature(value) + hasFullAccess + TemperatureText.Unit;
       if (next == signature)
         return;
       signature = next;
@@ -388,7 +388,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       CultureInfo c = CultureInfo.CurrentCulture;
       List<string> parts = new List<string>();
       if (!double.IsNaN(s.PeakTemperature))
-        parts.Add(s.PeakTemperature.ToString("0", c) + " °C");
+        parts.Add(TemperatureText.Format(s.PeakTemperature));
       if (!double.IsNaN(s.PeakPower))
         parts.Add(s.PeakPower.ToString("0", c) + " W");
       return parts.Count == 0 ? "" : "  ·  " + TrF("peak {0}", string.Join(", ", parts));
@@ -417,7 +417,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
           Rule(g, y, x, x + width);
           DateTime local = e.StartUtc.ToLocalTime();
           string day = local.Date == DateTime.Today ? local.ToString("t", c)
-            : local.ToString(Tr("d MMM"), c) + "  " + local.ToString("t", c);
+            : local.ToString(Tr("d MMM"), EnergyText.DateCulture) + "  " + local.ToString("t", c);
           int ty = y + (row - RowFont!.Height) / 2;
           Write(g, day, RowFont, new Rectangle(when, ty, what - when - S(8), RowFont.Height), T.TextSecondary);
           string reason = ThrottleText.DeviceName(e.Device) + " " + ThrottleText.Noun(e.Reason) +
@@ -428,7 +428,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
           TextRight(g, ThrottleText.Duration(e.Seconds), ValueFont!, narrow ? x + width : longRight,
             y + (row - ValueFont!.Height) / 2, T.Text);
           if (!narrow) {
-            string peak = !double.IsNaN(e.PeakTemperature) ? e.PeakTemperature.ToString("0", c) + " °C" : "–";
+            string peak = !double.IsNaN(e.PeakTemperature) ? TemperatureText.Format(e.PeakTemperature) : "–";
             TextRight(g, peak, ValueFont, peakRight, y + (row - ValueFont.Height) / 2, T.TextSecondary);
             string app = e.App ?? "–";
             int appWidth = x + width - peakRight - S(16);

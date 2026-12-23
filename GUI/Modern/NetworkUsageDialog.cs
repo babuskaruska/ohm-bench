@@ -88,7 +88,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       CultureInfo c = CultureInfo.CurrentCulture;
       string capText = cap.Text.Trim();
       double capValue = 0;
-      if (capText.Length > 0 && (!double.TryParse(capText, NumberStyles.Float, c, out capValue) || capValue < 0 ||
+      if (capText.Length > 0 && (!EnergyText.TryParseDecimal(capText, out capValue) || capValue < 0 ||
         capValue > 1e7)) {
         ModernMessage.Show(this, Tr("Network data usage"), Tr("The data cap must be a number of gigabytes, such as 500."),
           Tr("Not saved"), Severity.Warm);
@@ -161,8 +161,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
       if (r.CapBytes > 0) {
         Color lit = r.CapState == DataCapState.Over ? T.Hot : r.CapState == DataCapState.Near ? T.Warm : T.Signal;
         if (g != null) {
-          Write(g, Theme.Caption(TrF("Data cap  ·  {0} to {1}", r.CycleStart.ToString(Tr("d MMM"), CultureInfo.CurrentCulture),
-            r.CycleEnd.AddDays(-1).ToString(Tr("d MMM"), CultureInfo.CurrentCulture))), CaptionFont!,
+          Write(g, Theme.Caption(TrF("Data cap  ·  {0} to {1}", r.CycleStart.ToString(Tr("d MMM"), EnergyText.DateCulture),
+            r.CycleEnd.AddDays(-1).ToString(Tr("d MMM"), EnergyText.DateCulture))), CaptionFont!,
             new Rectangle(0, y, width, CaptionFont!.Height), T.TextTertiary);
           Meter(g, new Rectangle(0, y + CaptionFont.Height + S(8), width, S(12)), r.CapUsed, 40, lit);
         }

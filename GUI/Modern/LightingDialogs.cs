@@ -63,6 +63,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
           Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top
         };
         field.Box.Text = value;
+        field.Box.AccessibleName = label;
         boxes.Add(field.Box);
         content.Controls.Add(field);
         y += Px(46);
@@ -113,7 +114,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData) {
-      if (keyData == Keys.Enter) {
+      if (keyData == Keys.Enter && boxes.Exists(b => b.Focused)) {
         Accept();
         return true;
       }

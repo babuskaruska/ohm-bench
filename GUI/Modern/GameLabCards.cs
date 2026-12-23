@@ -544,15 +544,16 @@ namespace OpenHardwareMonitor.GUI.Modern {
         (Tr("Per watt, graphics"), GameLabText.PerWatt(s.FpsPerGpuWatt), "FPS/W"),
         (Tr("Energy"), s.KWh > 0 ? EnergyText.EnergyParts(s.KWh).Number : "—", s.KWh > 0 ? EnergyText.EnergyParts(s.KWh).Unit : null),
         (Tr("Cost"), GameLabText.Cost(s.Cost, s.Currency) ?? "—", null),
-        (Tr("CPU, avg / max"), Pair(s.CpuTemperature), "°C"),
-        (Tr("GPU, avg / max"), Pair(s.GpuTemperature), "°C"),
+        (Tr("CPU, avg / max"), Temperatures(s.CpuTemperature), TemperatureText.Unit),
+        (Tr("GPU, avg / max"), Temperatures(s.GpuTemperature), TemperatureText.Unit),
         (Tr("GPU power"), GameLabText.Fps(s.GpuPower.Average), "W"),
         (Tr("Throttled"), Throttled(s), null)
       };
     }
 
-    private static string Pair(SessionMetric m) {
-      return m.HasValue ? GameLabText.Fps(m.Average) + " / " + GameLabText.Fps(m.Max) : "—";
+    private static string Temperatures(SessionMetric m) {
+      return m.HasValue ? GameLabText.Fps(TemperatureText.Value(m.Average)) + " / " +
+        GameLabText.Fps(TemperatureText.Value(m.Max)) : "—";
     }
 
     private static string Throttled(GameSessionRecord s) {
@@ -673,7 +674,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
       }
       Key(Theme.Signal, Tr("Frame rate"));
       if (!double.IsNaN(tMin))
-        Key(temperature, "GPU " + GameLabText.Fps(tMin) + "–" + GameLabText.Fps(tMax) + " °C");
+        Key(temperature, "GPU " + GameLabText.Fps(TemperatureText.Value(tMin)) + "–" +
+          GameLabText.Fps(TemperatureText.Value(tMax)) + " " + TemperatureText.Unit);
       if (!double.IsNaN(wMin))
         Key(power, TrF("PC {0}", GameLabText.Fps(wMin) + "–" + GameLabText.Fps(wMax) + " W"));
       string span = TrF("Every {0}", GameLabText.Duration(t.StepSeconds));

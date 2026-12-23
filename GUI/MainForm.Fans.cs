@@ -50,8 +50,8 @@ namespace OpenHardwareMonitor.GUI {
       // A curve whose temperature ran away sent its fan to full speed
       // (FanCurveController); raised on the sensor thread.
       fanCurves.Overheated += (sender, e) => BeginInvokeIfAlive(() => systemTray.ShowNotification(
-        Tr("Fan at full speed"), TrF("{0} reached {1} °C, so its fan was set to full speed. The fan curve takes over again once it has cooled down.",
-          e.SensorName, e.Temperature.ToString("0", CultureInfo.CurrentCulture)),
+        Tr("Fan at full speed"), TrF("{0} reached {1}, so its fan was set to full speed. The fan curve takes over again once it has cooled down.",
+          e.SensorName, TemperatureText.Format(e.Temperature)),
         ToolTipIcon.Warning, () => ShowPage(2)));
     }
 

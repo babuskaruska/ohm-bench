@@ -31,8 +31,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
     internal void ShowFanWear(FanWearReport? report) {
       fanWear = report;
       if (report != null) {
-        fanWearHeading.Set("Fans", "Compares each fan's speed at the same setting over weeks: a fan that turns slower, " +
-          "faster, or stops while asked to turn. Only the speed is measured, so a finding is a hint, never a verdict.");
+        fanWearHeading.Set(Tr("Fans"), Tr("Compares each fan's speed at the same setting over weeks: a fan that turns slower, " +
+          "faster, or stops while asked to turn. Only the speed is measured, so a finding is a hint, never a verdict."));
         fanWearCard.Bind(report);
       }
       List<HealthBlock> blocks = extras.Where(b => !IsDoctorBlock(b)).ToList();

@@ -702,7 +702,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
         float x = plot.Left + (tick - startLocal) / (float)bucketTicks;
         DateTime local = new DateTime(tick, DateTimeKind.Local);
         string label = local.TimeOfDay == TimeSpan.Zero
-          ? local.ToString("MMM d", CultureInfo.CurrentCulture)
+          ? local.ToString(Tr("d MMM"), EnergyText.DateCulture)
           : FormatClock(local, false);
         Size size = Measure(label, axisFont!);
         int labelX = (int)Math.Round(x - size.Width / 2f);
@@ -723,8 +723,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
       if (local.Date == DateTime.Today)
         return clock;
       if (local.Date > DateTime.Today.AddDays(-6))
-        return local.ToString("ddd", CultureInfo.CurrentCulture) + " " + clock;
-      return local.ToString(Tr("d MMM"), CultureInfo.CurrentCulture) + " " + clock;
+        return local.ToString("ddd", EnergyText.DateCulture) + " " + clock;
+      return local.ToString(Tr("d MMM"), EnergyText.DateCulture) + " " + clock;
     }
 
     private void DrawStatistics(Graphics g) {

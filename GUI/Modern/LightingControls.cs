@@ -276,6 +276,15 @@ namespace OpenHardwareMonitor.GUI.Modern {
       ColorCommitted?.Invoke(this, EventArgs.Empty);
     }
 
+    protected override void OnMouseCaptureChanged(EventArgs e) {
+      base.OnMouseCaptureChanged(e);
+      // Capture lost mid-drag (a window popped up): keep the colour chosen.
+      if (dragging && !Capture) {
+        dragging = false;
+        ColorCommitted?.Invoke(this, EventArgs.Empty);
+      }
+    }
+
     protected override bool IsInputKey(Keys keyData) {
       return keyData is Keys.Left or Keys.Right or Keys.Up or Keys.Down || base.IsInputKey(keyData);
     }

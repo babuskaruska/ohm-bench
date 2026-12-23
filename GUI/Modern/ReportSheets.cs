@@ -416,7 +416,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       CultureInfo c = CultureInfo.CurrentCulture;
       bool first = true;
       foreach ((HealthReport report, string path) in saved) {
-        string date = report.CreatedUtc.ToLocalTime().ToString(Tr("d MMM yyyy, HH:mm"), c);
+        string date = report.CreatedUtc.ToLocalTime().ToString(Tr("d MMM yyyy, HH:mm"), EnergyText.DateCulture);
         list.Add(new PickList.Row(date, HealthReport.VerdictText(report.Overall) + "  ·  " + report.OverallText, null, path), first);
         first = false;
       }
@@ -449,7 +449,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
         (HealthReport Report, string Path)? opened = OpenFile?.Invoke(dialog.FileName);
         if (opened == null)
           return;
-        list.Add(new PickList.Row(opened.Value.Report.CreatedUtc.ToLocalTime().ToString(Tr("d MMM yyyy, HH:mm"), CultureInfo.InvariantCulture),
+        list.Add(new PickList.Row(opened.Value.Report.CreatedUtc.ToLocalTime().ToString(Tr("d MMM yyyy, HH:mm"), EnergyText.DateCulture),
           System.IO.Path.GetFileName(opened.Value.Path), null, opened.Value.Path), true);
         FitHeight();
       }
@@ -624,8 +624,9 @@ namespace OpenHardwareMonitor.GUI.Modern {
           "checksum does not match. Its figures may not be what this PC measured.")) { Color = theme.Hot };
         Add(warning, w => warning.MeasureHeight(w), 8);
       }
-      TextBlock note = new TextBlock(theme, TextBlock.Role.Body, Tr("Temperatures are compared at the same load. Differences under " +
-        "3 °C and benchmark differences under 5 % are normal variation and count as the same."));
+      TextBlock note = new TextBlock(theme, TextBlock.Role.Body, TrF("Temperatures are compared at the same load. Differences under " +
+        "{0} and benchmark differences under 5 % are normal variation and count as the same.",
+        TemperatureText.FormatDifference(3)));
       Add(note, w => note.MeasureHeight(w), 8);
       ComparisonTable table = new ComparisonTable(theme, comparison.Rows);
       Add(table, w => table.MeasureHeight(w), 18);
@@ -638,7 +639,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
 
     private static string Describe(ReportComparison c) {
       CultureInfo culture = CultureInfo.CurrentCulture;
-      string Date(HealthReport r) => r.CreatedUtc.ToLocalTime().ToString(Tr("d MMM yyyy, HH:mm"), culture);
+      string Date(HealthReport r) => r.CreatedUtc.ToLocalTime().ToString(Tr("d MMM yyyy, HH:mm"), EnergyText.DateCulture);
       return Date(c.Before) + "  →  " + Date(c.After);
     }
 

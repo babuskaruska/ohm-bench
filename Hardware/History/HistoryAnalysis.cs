@@ -93,6 +93,7 @@ namespace OpenHardwareMonitor.Hardware.History {
     public string Sensor { get; internal set; } = "";
     public string Name { get; internal set; } = "";
     public string HardwareName { get; internal set; } = "";
+    public bool HotSpot { get; internal set; }
 
     /// <summary>"cpu", "gpu", "drive" or "other".</summary>
     public string Part { get; internal set; } = "other";

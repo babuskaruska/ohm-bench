@@ -105,8 +105,9 @@ namespace OpenHardwareMonitor.GUI.Panels {
       const TextFormatFlags flags = TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix |
         TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine;
       if (item is ISensor s) {
-        string value = s.Value.HasValue ? s.Value.Value.ToString("0.#", CultureInfo.CurrentCulture) + " " +
-          SensorTypeInfo.Unit(s.SensorType) : "–";
+        string value = !s.Value.HasValue ? "–"
+          : s.SensorType == SensorType.Temperature ? TemperatureText.Format(s.Value.Value, "0.#")
+          : s.Value.Value.ToString("0.#", CultureInfo.CurrentCulture) + " " + SensorTypeInfo.Unit(s.SensorType);
         Size vs = TextRenderer.MeasureText(value, rowFont);
         TextRenderer.DrawText(e.Graphics, s.Name + (s.Name != s.DefaultName ? "  (" + s.DefaultName + ")" : ""), rowFont,
           new Rectangle(b.X + Px(12), b.Y, b.Width - vs.Width - Px(110), b.Height), UiTheme.Text, flags);

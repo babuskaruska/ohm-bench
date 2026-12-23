@@ -253,8 +253,8 @@ namespace OpenHardwareMonitor.Hardware.Health {
       DateTime mid = fromUtc + TimeSpan.FromTicks((toUtc - fromUtc).Ticks / 2);
       DateTime local = mid.ToLocalTime();
       if ((nowUtc - mid).TotalDays < 30)
-        return TrF("on {0}", local.ToString(Tr("d MMM"), C));
-      return TrF("in {0}", local.ToString(local.Year == nowUtc.ToLocalTime().Year ? "MMMM" : "MMMM yyyy", C));
+        return TrF("on {0}", local.ToString(Tr("d MMM"), History.HistoryText.DateCulture));
+      return TrF("in {0}", local.ToString(local.Year == nowUtc.ToLocalTime().Year ? "MMMM" : "MMMM yyyy", History.HistoryText.DateCulture));
     }
 
     private static bool Steady(FanPoint p) {

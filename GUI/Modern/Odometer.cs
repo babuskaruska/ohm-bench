@@ -40,21 +40,21 @@ namespace OpenHardwareMonitor.GUI.Modern {
     private Font? measuredFont;
     private float digitWidth;
     private int fontHeight;
-    private readonly float[] charWidths = new float[128];
+    private readonly float[] charWidths = new float[256];
     private readonly float[] glyphWidths = new float[10];
 
     // One-character strings, so drawing a digit allocates nothing.
     private static readonly string[] Characters = CreateCharacters();
 
     private static string[] CreateCharacters() {
-      string[] characters = new string[128];
+      string[] characters = new string[256];
       for (int i = 0; i < characters.Length; i++)
         characters[i] = ((char)i).ToString();
       return characters;
     }
 
     private static string Str(char c) {
-      return c < 128 ? Characters[c] : c.ToString();
+      return c < Characters.Length ? Characters[c] : c.ToString();
     }
 
     public Odometer(Control owner) {
@@ -103,12 +103,13 @@ namespace OpenHardwareMonitor.GUI.Modern {
     private float CharWidth(char c, Font font) {
       if (c >= '0' && c <= '9')
         return digitWidth;
-      if (c < 128 && charWidths[c] > 0)
+      // Up to 255: the degree sign is in every temperature.
+      if (c < charWidths.Length && charWidths[c] > 0)
         return charWidths[c];
       float width = TextRenderer.MeasureText(Str(c), font, Size.Empty, Flags).Width;
       if (c == ' ')
         width = font.Size * 0.28f;
-      if (c < 128)
+      if (c < charWidths.Length)
         charWidths[c] = width;
       return width;
     }

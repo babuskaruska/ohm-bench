@@ -445,10 +445,12 @@ namespace OpenHardwareMonitor.Hardware.History {
             HistorySeriesInfo info = catalog.GetOrAdd(sensor.Identifier.ToString(), utc);
             string hardware = sensor.Hardware?.Name ?? "";
             int decimals = SensorHistory.StoredDecimals(sensor.SensorType);
-            if (info.Name != sensor.Name || info.HardwareName != hardware || info.SensorType != sensor.SensorType ||
+            bool hotSpot = HistorySeriesInfo.IsHotSpot(sensor.DefaultName);
+            if (info.Name != sensor.Name || info.HotSpot != hotSpot || info.HardwareName != hardware || info.SensorType != sensor.SensorType ||
               info.Decimals != decimals || info.Load != choice.Load || info.ExtraLoad != choice.ExtraLoad ||
               info.Part != choice.Part) {
               info.Name = sensor.Name;
+              info.HotSpot = hotSpot;
               info.HardwareName = hardware;
               info.SensorType = sensor.SensorType;
               info.Decimals = decimals;
@@ -595,6 +597,7 @@ namespace OpenHardwareMonitor.Hardware.History {
       lock (catalogLock) {
         HistorySeriesInfo info = catalog.GetOrAdd(sensor, now);
         info.Name = name;
+        info.HotSpot = HistorySeriesInfo.IsHotSpot(name);
         info.HardwareName = hardwareName;
         info.SensorType = type;
         info.Decimals = SensorHistory.StoredDecimals(type);
@@ -866,6 +869,7 @@ namespace OpenHardwareMonitor.Hardware.History {
           continue;
         anomaly.Sensor = info.Sensor;
         anomaly.Name = info.Name;
+        anomaly.HotSpot = info.HotSpot;
         anomaly.HardwareName = info.HardwareName;
         anomaly.Part = info.Part;
         result.Add(anomaly);

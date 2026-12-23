@@ -44,7 +44,7 @@ namespace OpenHardwareMonitor.GUI.Panels {
     private readonly ToolStripButton undoButton, redoButton, liveButton, gridButton, snapButton;
     private readonly Stack<string> undo = new Stack<string>();
     private readonly Stack<string> redo = new Stack<string>();
-    private readonly Font uiFont, captionFont;
+    private readonly Font uiFont, captionFont, statusFont;
     private readonly Stopwatch clock = Stopwatch.StartNew();
     private string current = "";
     private string savedJson = "";
@@ -60,6 +60,7 @@ namespace OpenHardwareMonitor.GUI.Panels {
       AutoScaleMode = AutoScaleMode.None;
       uiFont = Theme.CreateFont(Theme.TextFamily, 9.5f, FontStyle.Regular, DeviceDpi);
       captionFont = Theme.CaptionFont(DeviceDpi);
+      statusFont = Theme.CreateFont(Theme.TextFamily, 9f, FontStyle.Regular, DeviceDpi);
       Font = uiFont;
       BackColor = UiTheme.Background;
       ForeColor = UiTheme.Text;
@@ -146,7 +147,7 @@ namespace OpenHardwareMonitor.GUI.Panels {
       canvas = new PanelDesignerCanvas(this) { Dock = DockStyle.Fill };
       status = new Label { Dock = DockStyle.Bottom, Height = Px(28), ForeColor = UiTheme.TextTertiary,
         BackColor = UiTheme.Background, Padding = new Padding(Px(16), 0, Px(16), 0), TextAlign = ContentAlignment.MiddleLeft,
-        Font = Theme.CreateFont(Theme.TextFamily, 9f, FontStyle.Regular, DeviceDpi) };
+        Font = statusFont };
 
       Controls.Add(canvas);
       Controls.Add(properties);
@@ -987,6 +988,7 @@ namespace OpenHardwareMonitor.GUI.Panels {
         renderer?.Dispose();
         uiFont.Dispose();
         captionFont.Dispose();
+        statusFont.Dispose();
       }
       base.Dispose(disposing);
     }

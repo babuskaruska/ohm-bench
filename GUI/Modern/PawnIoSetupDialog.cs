@@ -323,8 +323,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
     protected override void OnFormClosing(FormClosingEventArgs e) {
       if (busy) {
         // Close once the running step has stopped, so nothing is left writing
-        // files behind a closed window.
-        e.Cancel = true;
+        // files behind a closed window. A Windows shutdown is not held up.
+        e.Cancel = e.CloseReason != CloseReason.WindowsShutDown;
         closeRequested = true;
         progressText = Tr("Stopping…");
         cancellation?.Cancel();

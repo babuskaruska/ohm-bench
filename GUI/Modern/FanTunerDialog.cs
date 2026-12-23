@@ -448,7 +448,9 @@ namespace OpenHardwareMonitor.GUI.Modern {
 
     protected override void OnFormClosing(FormClosingEventArgs e) {
       if (tuner != null && tuner.IsRunning) {
-        if (!ModernMessage.Confirm(this, Tr("Stop the run?"), Tr("Closing this window stops the run. The load stops and the " +
+        // No question while Windows shuts down: it would hold the shutdown up.
+        if (e.CloseReason != CloseReason.WindowsShutDown &&
+          !ModernMessage.Confirm(this, Tr("Stop the run?"), Tr("Closing this window stops the run. The load stops and the " +
           "fan gets its previous setting back."), Tr("Stop the run"))) {
           e.Cancel = true;
           return;

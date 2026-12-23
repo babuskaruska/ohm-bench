@@ -161,7 +161,7 @@ namespace OpenHardwareMonitor.GUI.Panels {
             }
         }
         if (e.Locked) {
-          string text = "LOCKED";
+          string text = Theme.Caption(Tr("locked"));
           using Font f = Theme.CaptionFont(DeviceDpi);
           TextRenderer.DrawText(g, text, f, new Point((int)r.X, (int)(r.Y - f.Height - 2)), accent);
         }

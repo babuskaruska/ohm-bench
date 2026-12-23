@@ -10,6 +10,7 @@
 
 #nullable enable
 
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 
@@ -19,15 +20,18 @@ namespace OpenHardwareMonitor.GUI.Modern {
   /// Shared solid brushes and pens for owner-drawn controls. Readings repaint
   /// every second and animations every frame; creating and disposing GDI+
   /// objects for each fill was most of the allocation in a steady paint.
-  /// UI thread only. Callers must not dispose or modify what they get.
+  /// Each thread has its own set: the crash window of a background error runs
+  /// beside the main window, and GDI+ refuses a pen that two threads use at
+  /// once. Callers must not dispose or modify what they get.
   /// </summary>
   internal static class PaintCache {
 
     private const int Limit = 512;
-    private static readonly Dictionary<int, SolidBrush> brushes = new Dictionary<int, SolidBrush>();
-    private static readonly Dictionary<(int, float), Pen> pens = new Dictionary<(int, float), Pen>();
+    [ThreadStatic] private static Dictionary<int, SolidBrush>? brushes;
+    [ThreadStatic] private static Dictionary<(int, float), Pen>? pens;
 
     public static SolidBrush Brush(Color color) {
+      brushes ??= new Dictionary<int, SolidBrush>();
       int key = color.ToArgb();
       if (!brushes.TryGetValue(key, out SolidBrush? brush)) {
         // Colour cross-fades produce many one-off colours. Dropped entries
@@ -42,6 +46,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
     }
 
     public static Pen Pen(Color color, float width) {
+      pens ??= new Dictionary<(int, float), Pen>();
       (int, float) key = (color.ToArgb(), width);
       if (!pens.TryGetValue(key, out Pen? pen)) {
         if (pens.Count >= Limit)
@@ -53,16 +58,20 @@ namespace OpenHardwareMonitor.GUI.Modern {
     }
 
     /// <summary>
-    /// Disposes every cached brush and pen, for when the window has been
+    /// Disposes this thread's cached brushes and pens, for when the window has been
     /// hidden a while (MainForm.TrayLight.cs). Call between paints only.
     /// </summary>
     public static void Clear() {
-      foreach (SolidBrush brush in brushes.Values)
-        brush.Dispose();
-      foreach (Pen pen in pens.Values)
-        pen.Dispose();
-      brushes.Clear();
-      pens.Clear();
+      if (brushes != null) {
+        foreach (SolidBrush brush in brushes.Values)
+          brush.Dispose();
+        brushes.Clear();
+      }
+      if (pens != null) {
+        foreach (Pen pen in pens.Values)
+          pen.Dispose();
+        pens.Clear();
+      }
     }
   }
 }

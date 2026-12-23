@@ -735,7 +735,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       DateTime today = DateTime.Now.Date;
       string At(DateTime utc) {
         DateTime local = utc.ToLocalTime();
-        return EnergyText.Day(local.Date, today).ToLowerInvariant() + " " + EnergyText.Time(utc);
+        return InSentence(EnergyText.Day(local.Date, today)) + " " + EnergyText.Time(utc);
       }
       bool open = end == prices.Count - 1;
       sentences.Add((fromUtc <= nowUtc

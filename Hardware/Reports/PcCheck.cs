@@ -352,18 +352,12 @@ namespace OpenHardwareMonitor.Hardware.Reports {
           bool serious = item.Verdict == HealthVerdict.Problem && item.Confidence >= HealthConfidence.Medium;
           string text = item.Headline;
           if (tentative)
-            text = TrF("An early sign, on little data: {0} Worth a look, not a fault.", LowerFirst(text));
+            text = TrF("An early sign, on little data: {0} Worth a look, not a fault.", AfterColon(text));
           return new PcCheckItem {
             Group = PcCheckGroup.NeedsAttention, Title = item.Name, Text = text, Confidence = item.Confidence,
             Evidence = evidence, Limits = item.Limits, Serious = serious, Tentative = tentative, Link = link, LinkTarget = target
           };
       }
-    }
-
-    private static string LowerFirst(string text) {
-      if (text.Length < 2 || !char.IsUpper(text[0]) || char.IsUpper(text[1]))
-        return text;
-      return char.ToLowerInvariant(text[0]) + text.Substring(1);
     }
 
     /// <summary>What a verdict rests on, in a few words, and where its details are.</summary>

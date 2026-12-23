@@ -58,21 +58,24 @@ namespace OpenHardwareMonitor.Hardware.Remote {
 
     private readonly HttpClient client;
     private readonly int maxBytes;
+    private readonly TimeSpan totalTimeout;
 
-    public HttpRemoteFetcher(int maxBytes = RemoteLimits.MaxSummaryBytes) {
+    /// <param name="patience">Longer than the usual times, for tests on a busy computer.</param>
+    public HttpRemoteFetcher(int maxBytes = RemoteLimits.MaxSummaryBytes, TimeSpan? patience = null) {
       this.maxBytes = maxBytes;
+      totalTimeout = patience ?? TotalTimeout;
       SocketsHttpHandler handler = new SocketsHttpHandler {
         UseProxy = false,
         UseCookies = false,
         AllowAutoRedirect = false,
         AutomaticDecompression = DecompressionMethods.None,
-        ConnectTimeout = ConnectTimeout,
+        ConnectTimeout = patience ?? ConnectTimeout,
         PooledConnectionLifetime = TimeSpan.FromMinutes(2),
         PooledConnectionIdleTimeout = TimeSpan.FromSeconds(30),
         MaxResponseHeadersLength = 16,   // KB
         MaxConnectionsPerServer = 2
       };
-      client = new HttpClient(handler) { Timeout = TotalTimeout };
+      client = new HttpClient(handler) { Timeout = totalTimeout };
       client.DefaultRequestHeaders.UserAgent.ParseAdd("OHM-Bench");
       client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
     }
@@ -83,7 +86,7 @@ namespace OpenHardwareMonitor.Hardware.Remote {
       // answer a byte at a time cannot hold the request open.
       using (CancellationTokenSource deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellation))
       using (HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, uri)) {
-        deadline.CancelAfter(TotalTimeout);
+        deadline.CancelAfter(totalTimeout);
         CancellationToken reading = deadline.Token;
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         try {

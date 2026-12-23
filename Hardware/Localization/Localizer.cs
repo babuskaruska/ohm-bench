@@ -44,6 +44,23 @@ namespace OpenHardwareMonitor.Localization {
     }
 
     /// <summary>
+    /// A translated label inside a sentence: "Heavy load" becomes "heavy
+    /// load". German writes its nouns with a capital, so there it stays.
+    /// </summary>
+    public static string InSentence(string translated) =>
+      KeepsCapitals ? translated : translated.ToLowerInvariant();
+
+    /// <summary>
+    /// A translated sentence after a colon: only its first letter becomes
+    /// small, not an abbreviation's ("SMART ...") and not in German.
+    /// </summary>
+    public static string AfterColon(string translated) =>
+      KeepsCapitals || translated.Length < 2 || !char.IsUpper(translated[0]) || char.IsUpper(translated[1])
+        ? translated : char.ToLowerInvariant(translated[0]) + translated.Substring(1);
+
+    private static bool KeepsCapitals => Translations.Current.Id == "de";
+
+    /// <summary>
     /// The text in the current language, when one English text needs two
     /// translations ("Load" the noun and "Load" the verb). The catalog key
     /// is "context|text"; without an entry it is the English text.

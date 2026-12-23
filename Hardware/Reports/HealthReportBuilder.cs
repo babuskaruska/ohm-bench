@@ -593,7 +593,7 @@ namespace OpenHardwareMonitor.Hardware.Reports {
       if (latestFailed) {
         item.Verdict = HealthVerdict.Problem;
         item.Headline = TrF("The latest {0} test found errors: the PC is not stable under that load.",
-          StressText.KindName(latest.Kind).ToLowerInvariant());
+          InSentence(StressText.KindName(latest.Kind)));
         item.Evidence.Add(TrF("{0}: {1} wrong results, {2} Windows hardware errors after {3}.", latest.StartedUtc.ToString("yyyy-MM-dd", C),
           latest.Errors.ToString(C), latest.WheaErrors.ToString(C), Minutes(latest.ActualDuration.TotalSeconds)));
         foreach (string core in latest.FailedCores)

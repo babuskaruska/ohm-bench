@@ -232,10 +232,10 @@ namespace OpenHardwareMonitor.GUI.Modern {
       switch (f.Metric) {
         case CoolingMetric.ThermalResistance:
           return new HealthHero(Signed(f.Change * 100), "%",
-            TrF("Hotter per watt, {0} load, {1}", band.ToLowerInvariant(), versus), verdict, improved);
+            TrF("Hotter per watt, {0} load, {1}", InSentence(band), versus), verdict, improved);
         case CoolingMetric.HotSpotGap:
           return new HealthHero(Signed(degrees), unit,
-            TrF("Hot spot above core, {0}, {1}", band.ToLowerInvariant(), versus), verdict, improved);
+            TrF("Hot spot above core, {0}, {1}", InSentence(band), versus), verdict, improved);
         case CoolingMetric.FanSpeedAtTemperature:
           return new HealthHero(Signed(f.Change * 100), "%",
             TrF("Fan speed at the same temperature, {0}", versus), verdict, improved);

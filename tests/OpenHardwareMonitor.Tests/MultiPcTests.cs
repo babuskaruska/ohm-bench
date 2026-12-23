@@ -413,7 +413,8 @@ namespace OpenHardwareMonitor.Tests {
           context.Response.Close();
         }
       });
-      using HttpRemoteFetcher fetcher = new HttpRemoteFetcher();
+      // Not about time: the usual four seconds can pass while other tests keep the computer busy.
+      using HttpRemoteFetcher fetcher = new HttpRemoteFetcher(patience: TimeSpan.FromMinutes(1));
       RemoteFetchResult ok = await fetcher.GetAsync(new Uri("http://127.0.0.1:" + port + "/api/v1/summary"),
         Token, CancellationToken.None);
       Assert.Equal(200, ok.StatusCode);

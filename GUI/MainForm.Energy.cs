@@ -567,6 +567,12 @@ namespace OpenHardwareMonitor.GUI {
           ReloadEnergySettings(false);
         }
       };
+      // What cannot be used was never stored; the field goes back to the value in effect.
+      field.Leave += delegate {
+        if (!string.IsNullOrWhiteSpace(field.Text) &&
+          !(EnergyText.TryParseDecimal(field.Text, out double value) && valid(value)))
+          field.Text = EnergyText.ForField(settings.GetValue(key, ""));
+      };
       return field;
     }
 

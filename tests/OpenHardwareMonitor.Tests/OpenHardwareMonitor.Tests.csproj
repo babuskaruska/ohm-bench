@@ -43,6 +43,7 @@
     <!-- Pure formatting from the user interface (no WinForms), tested here directly. -->
     <Compile Include="..\..\GUI\Modern\TemperatureText.cs" Link="Linked\TemperatureText.cs" />
     <Compile Include="..\..\GUI\Modern\EnergyText.cs" Link="Linked\EnergyText.cs" />
+    <Compile Include="..\..\GUI\Modern\RowLayout.cs" Link="Linked\RowLayout.cs" />
     <Compile Include="..\..\GUI\Modern\TestText.cs" Link="Linked\TestText.cs" />
     <Compile Include="..\..\GUI\Modern\GameLabText.cs" Link="Linked\GameLabText.cs" />
     <Compile Include="..\..\GUI\Modern\SettingsSearch.cs" Link="Linked\SettingsSearch.cs" />
@@ -52,6 +53,9 @@
     <Compile Include="..\..\GUI\Widgets\WidgetText.cs" Link="Linked\WidgetText.cs" />
     <Compile Include="..\..\GUI\Widgets\WidgetFeed.cs" Link="Linked\WidgetFeed.cs" />
     <!-- Theme tokens and the overview layout model (no WinForms). -->
+    <!-- System.Drawing, for the shared pens and brushes. -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <Compile Include="..\..\GUI\Modern\PaintCache.cs" Link="Linked\PaintCache.cs" />
     <Compile Include="..\..\GUI\Modern\ThemePalette.cs" Link="Linked\ThemePalette.cs" />
     <Compile Include="..\..\GUI\Modern\OverviewLayout.cs" Link="Linked\OverviewLayout.cs" />
     <!-- The settings file, for the upgrade tests. -->

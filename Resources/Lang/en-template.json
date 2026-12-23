@@ -4285,6 +4285,14 @@
       "one": "Connected to OpenRGB ({0} device).",
       "other": "Connected to OpenRGB ({0} devices)."
     },
+    "Fans change only on verified hardware": "Fans change only on verified hardware",
+    "If OHM Bench has not been checked on your motherboard chip or graphics card, it reads the fans but no longer changes them. Settings, Fans, Experimental fan control allows it.": "If OHM Bench has not been checked on your motherboard chip or graphics card, it reads the fans but no longer changes them. Settings, Fans, Experimental fan control allows it.",
+    "Safer as administrator": "Safer as administrator",
+    "Start with Windows runs a checked copy in Program Files, which programs without administrator rights cannot replace.": "Start with Windows runs a checked copy in Program Files, which programs without administrator rights cannot replace.",
+    "One name everywhere": "One name everywhere",
+    "The program file is OHMBench.exe and the data folder is OHMBench. Your settings and history move by themselves.": "The program file is OHMBench.exe and the data folder is OHMBench. Your settings and history move by themselves.",
+    "Temperatures and dates your way": "Temperatures and dates your way",
+    "Fahrenheit now also in the fan curve editor, the curve tuner and Game lab; month names follow the language you chose.": "Fahrenheit now also in the fan curve editor, the curve tuner and Game lab; month names follow the language you chose.",
     "Frame rate, frame times and 1 % lows the PresentMon way, with nothing injected. Each game session is kept with its temperatures, power, cost and what held it back.": "Frame rate, frame times and 1 % lows the PresentMon way, with nothing injected. Each game session is kept with its temperatures, power, cost and what held it back.",
     "A year of sensor history": "A year of sensor history",
     "Readings kept for up to a year in a few MB, compared at the same load with a week, a month or a year ago. A timeline lists updates, new parts and problems in words.": "Readings kept for up to a year in a few MB, compared at the same load with a week, a month or a year ago. A timeline lists updates, new parts and problems in words.",
@@ -4758,10 +4766,6 @@
     "Link supported": "Link supported",
     "Link now": "Link now",
     "build {0}": "build {0}",
-    "{0} threads": {
-      "one": "{0} threads",
-      "other": "{0} threads"
-    },
     "driver {0}": "driver {0}",
     "Report: OHM Bench {0}, {1}": "Report: OHM Bench {0}, {1}",
     "Serial numbers are included because they were asked for. Share this file only with people who need them.": "Serial numbers are included because they were asked for. Share this file only with people who need them.",
@@ -5198,6 +5202,10 @@
     "Not measured (no full sensor access); no temperature safety limit": "Not measured (no full sensor access); no temperature safety limit",
     "Not measured; no temperature safety limit": "Not measured; no temperature safety limit",
     "The {0} test stopped because of an internal error: {1}": "The {0} test stopped because of an internal error: {1}",
+    "{0} threads": {
+      "one": "{0} threads",
+      "other": "{0} threads"
+    },
     "{0} per core, both threads": "{0} per core, both threads",
     "{0} per core, one thread": "{0} per core, one thread",
     "Processor temperature max": "Processor temperature max",

@@ -796,7 +796,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
         using (GraphicsPath frame = Theme.RoundedRect(new RectangleF(area.Left + 0.5f, area.Top + 0.5f,
           area.Width - 1, area.Height - 1), S(Theme.RadiusSmall)))
           g.FillPath(PaintCache.Brush(Theme.Blend(theme.Surface, theme.SurfaceSunken, 0.45f)), frame);
-        string empty = TrF("No steady weeks in {0} use yet", HealthText.Band(chartBand).ToLowerInvariant());
+        string empty = TrF("No steady weeks in {0} use yet", InSentence(HealthText.Band(chartBand)));
         TextRenderer.DrawText(g, empty, rowFont, area, theme.TextTertiary,
           Flags | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
         return;

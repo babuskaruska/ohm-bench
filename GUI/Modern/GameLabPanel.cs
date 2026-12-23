@@ -277,7 +277,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       SetStyle(ControlStyles.Selectable, false);
       TabStop = false;
       // Outlined, like Back on the sensor history and PCs pages; a real button, so Tab reaches it.
-      back = new ModernButton { Kind = ButtonKind.Secondary, Text = "‹  " + backText, AccessibleName = Tr("Back") };
+      back = new ModernButton { Kind = ButtonKind.Secondary, Text = "‹  " + backText };
       back.Click += delegate { BackClicked?.Invoke(this, EventArgs.Empty); };
       Controls.Add(back);
     }
@@ -289,6 +289,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       set {
         backText = string.IsNullOrEmpty(value) ? Tr("Back") : value;
         back.Text = "‹  " + backText;
+        back.AccessibleName = Tr("Back") + ", " + backText; // after Text, which sets it too
         UpdateHeight();
       }
     }

@@ -368,12 +368,11 @@ namespace OpenHardwareMonitor.Hardware.Reports {
       if (ready.Count == 0) {
         State = MaintenanceState.Learning;
         Progress = Math.Min(1, bestDays / (double)RequiredDays);
+        string days = string.Format(C, TrNFormat(RequiredDays, "{0} of {1} day", "{0} of {1} days"), bestDays, RequiredDays);
         ProgressText = bestDays > 0
           ? TrF("{0} of {1} days at {2}", bestDays.ToString(C), RequiredDays.ToString(C), BandLower(bestBand))
-          : TrF("{0} of {1} days", bestDays.ToString(C), RequiredDays.ToString(C));
-        ProgressShort = bestDays > 0
-          ? TrF("{0} of {1} days", bestDays.ToString(C), RequiredDays.ToString(C)) + "  ·  " + BandLower(bestBand)
-          : TrF("{0} of {1} days", bestDays.ToString(C), RequiredDays.ToString(C));
+          : days;
+        ProgressShort = bestDays > 0 ? days + "  ·  " + BandLower(bestBand) : days;
         Headline = TrF("Learning the new normal. The comparison appears once a load has {0} days of steady readings since the work.",
           RequiredDays.ToString(C));
       } else {

@@ -414,13 +414,16 @@ namespace OpenHardwareMonitor.GUI.Modern {
       bool wide = Wide(width);
       float textWidth = width - 2 * pad - S(18) - (wide ? CountsWidth + S(16) : 0);
       float y = pad;
+      // On two lines when a translation is too long for one.
+      int head = Math.Max(headFont!.Height,
+        TextRenderer.MeasureText(result.Headline, headFont, new Size((int)Math.Max(20, textWidth), int.MaxValue), Wrap).Height);
       if (g != null) {
         float dot = S(10);
-        g.FillRectangle(PaintCache.Brush(Tint), pad, y + (headFont!.Height - dot) / 2, dot, dot);
-        TextRenderer.DrawText(g, result.Headline, headFont, new Rectangle((int)(pad + S(18)), (int)y, (int)textWidth, headFont.Height),
-          theme.Text, Flags | TextFormatFlags.EndEllipsis);
+        g.FillRectangle(PaintCache.Brush(Tint), pad, y + (headFont.Height - dot) / 2, dot, dot);
+        TextRenderer.DrawText(g, result.Headline, headFont, new Rectangle((int)(pad + S(18)), (int)y, (int)textWidth, head),
+          theme.Text, Wrap);
       }
-      y += headFont!.Height + S(4);
+      y += head + S(4);
       int sub = TextRenderer.MeasureText(result.Subline, bodyFont!, new Size((int)Math.Max(20, textWidth), int.MaxValue), Wrap).Height;
       if (g != null)
         TextRenderer.DrawText(g, result.Subline, bodyFont!, new Rectangle((int)(pad + S(18)), (int)y, (int)textWidth, sub),
@@ -1042,8 +1045,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
               TextRight(g, Signed(r.Change), ValueFont, pad + table, vy, ch);
             } else {
               string learning = !r.SameLoad && r.AfterDays > 0 ? Tr("other load")
-                : TrF("{0} of {1} days", r.AfterDays.ToString(CultureInfo.CurrentCulture),
-                  MaintenanceComparison.RequiredDays.ToString(CultureInfo.CurrentCulture));
+                : string.Format(CultureInfo.CurrentCulture, TrNFormat(MaintenanceComparison.RequiredDays, "{0} of {1} day", "{0} of {1} days"),
+                  r.AfterDays, MaintenanceComparison.RequiredDays);
               TextRight(g, learning, RowFont, pad + labelWidth + colBefore + colAfter, ty, T.TextTertiary);
               TextRight(g, "–", ValueFont, pad + table, vy, T.TextTertiary);
             }

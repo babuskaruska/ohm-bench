@@ -612,7 +612,7 @@ namespace OpenHardwareMonitor.Hardware.Doctor {
       HealthItem item = new HealthItem {
         Area = Area,
         Verdict = HealthVerdict.Watch,
-        Headline = TrF("Blue screen {0} {1} {2}: {3}", top.Title, Times(topCount), Period(days), LowerFirst(top.Hint)),
+        Headline = TrF("Blue screen {0} {1} {2}: {3}", top.Title, Times(topCount), Period(days), AfterColon(top.Hint)),
         Confidence = topCount >= 2 ? HealthConfidence.Medium : HealthConfidence.Low
       }.Named(() => Tr("Stop errors"));
       foreach (KeyValuePair<long, List<CrashIncident>> pair in codes) {
@@ -624,8 +624,6 @@ namespace OpenHardwareMonitor.Hardware.Doctor {
         "names the driver involved; tools like WinDbg read it.");
       findings.Add(item);
     }
-
-    private static string LowerFirst(string s) => s.Length > 0 ? char.ToLowerInvariant(s[0]) + s.Substring(1) : s;
 
     private static void AddDisplayResets(List<HealthItem> findings, List<CrashIncident> resets, int days) {
       if (resets.Count == 0)

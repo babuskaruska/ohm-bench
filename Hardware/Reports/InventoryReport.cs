@@ -277,12 +277,20 @@ namespace OpenHardwareMonitor.Hardware.Reports {
           sb.Append(label).Append(": ").Append(value).Append("\r\n");
       }
       string? Get(InventoryDevice d, string label) => translated ? d.FindText(label) : d.Find(label);
+      // The value is text ("20", or "20 (8P + 12E)"): the number it starts with picks the plural form.
+      static string Counted(string value, string one, string other) {
+        int digits = 0;
+        while (digits < value.Length && char.IsAsciiDigit(value[digits]))
+          digits++;
+        long n = long.TryParse(value.AsSpan(0, digits), NumberStyles.None, CultureInfo.InvariantCulture, out long count) ? count : 2;
+        return string.Format(CultureInfo.InvariantCulture, TrNFormat(n, one, other), value);
+      }
       InventoryDevice? os = Find("system")?.Devices.Count > 0 ? Find("system")!.Devices[0] : null;
       Line("Windows", os == null ? null : Join(Get(os, "Windows"), Get(os, "Version"),
         Get(os, "Build") is string b ? TrF("build {0}", b) : null));
       foreach (InventoryDevice d in Find("cpu")?.Devices ?? new List<InventoryDevice>())
-        Line(Tr("Processor"), Join(d.Name, Get(d, "Cores") is string c ? TrF("{0} cores", c) : null,
-          Get(d, "Threads") is string t ? TrF("{0} threads", t) : null));
+        Line(Tr("Processor"), Join(d.Name, Get(d, "Cores") is string c ? Counted(c, "{0} core", "{0} cores") : null,
+          Get(d, "Threads") is string t ? Counted(t, "{0} thread", "{0} threads") : null));
       InventoryDevice? board = Find("board")?.Devices.Count > 0 ? Find("board")!.Devices[0] : null;
       if (board != null) {
         Line(Tr("Motherboard"), board.Name);

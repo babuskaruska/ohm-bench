@@ -183,8 +183,14 @@ namespace OpenHardwareMonitor.GUI.Modern {
     }
 
     private void Select(int index, bool byUser) {
-      if (index < 0 || index >= tabs.Length || index == selectedIndex && layoutValid)
+      if (index < 0 || index >= tabs.Length)
         return;
+      if (index == selectedIndex && layoutValid) {
+        // The chosen tab again: back to its page from a page opened over it (Game lab, history).
+        if (byUser)
+          SelectedIndexChanged?.Invoke(this, EventArgs.Empty);
+        return;
+      }
       selectedIndex = index;
       EnsureLayout();
       indicatorLeft.Set(tabBounds[index].Left, byUser);

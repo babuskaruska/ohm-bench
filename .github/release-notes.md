@@ -36,6 +36,21 @@ The files are not code-signed yet (the SignPath Foundation asks for a better-kno
 - Processor tests list the processor's configured limits (PL1, PL2 and IccMax, or PPT, TDC and EDC) and say when it stayed far below them and its thermal limit, so something else held it back.
 - The power test says "at full load": the test sets the load, the hardware decides the power.
 
+## Fixed in a full review
+
+Every source file was read again, and the settings and pages were operated in a test copy, except the switches that change fans, lighting or network access.
+
+- **Fan curve editor**: removing a point while another button dragged it crashed the editor.
+- **Renamed hardware keeps its history.** A drive renamed in the sensor list started its wear history again, and the power estimate and thermal map followed the new name instead of the part.
+- **Windows shutdown** no longer waits for a question from the fan curve tuner or the PawnIO setup.
+- **Fahrenheit** also in the fan curve editor, the curve tuner, the power supply card, the maintenance comparison, throttling peaks and Game lab. Sentences written by the analysis itself still say °C.
+- **Dates and long translations**: month names follow the chosen language, longer Estonian, German and Polish texts have room, and a few counts ("0 of 7 days", "20 cores") no longer stay English.
+- **Decimal comma or point** in alert limits, sensor corrections and sound levels, whatever Windows is set to. An energy setting that cannot be used goes back to the value in effect.
+- **Tabs**: choosing the tab you are on closes a page opened over it (Game lab, sensor history, PCs on your network).
+- **PCs on your network**: text stayed behind when the page was scrolled.
+- **Smoother Settings**: the longest stall while the page slides in fell from 24-169 ms to under 3 ms on the test PC.
+- **Screen readers** hear which setting a menu button belongs to.
+
 ## Honest claims
 
 - README, website and window title say *public beta*; "400+ motherboards" says recognised, with how many are verified.

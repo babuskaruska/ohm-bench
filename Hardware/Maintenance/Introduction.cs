@@ -38,6 +38,20 @@ namespace OpenHardwareMonitor.Hardware.Maintenance {
 
     private static readonly Dictionary<string, ReleaseHighlight[]> highlights =
       new Dictionary<string, ReleaseHighlight[]>(StringComparer.Ordinal) {
+        ["1.1.3"] = new[] {
+          new ReleaseHighlight("Fans change only on verified hardware",
+            "If OHM Bench has not been checked on your motherboard chip or graphics card, it reads the " +
+            "fans but no longer changes them. Settings, Fans, Experimental fan control allows it."),
+          new ReleaseHighlight("Safer as administrator",
+            "Start with Windows runs a checked copy in Program Files, which programs without " +
+            "administrator rights cannot replace."),
+          new ReleaseHighlight("One name everywhere",
+            "The program file is OHMBench.exe and the data folder is OHMBench. Your settings and history " +
+            "move by themselves."),
+          new ReleaseHighlight("Temperatures and dates your way",
+            "Fahrenheit now also in the fan curve editor, the curve tuner and Game lab; month names follow " +
+            "the language you chose.")
+        },
         ["1.1"] = new[] {
           new ReleaseHighlight("Game lab",
             "Frame rate, frame times and 1 % lows the PresentMon way, with nothing injected. Each game " +

@@ -348,8 +348,9 @@ namespace OpenHardwareMonitor.Hardware.Health {
           Ready = ready,
           BaselineStart = c.BaselineStart,
           FromUser = c.BaselineFromUser,
-          Text = ready ? Tr("Baseline complete") : TrF("{0} of {1} days", Math.Max(0, bestDays).ToString(CultureInfo.InvariantCulture),
-            CoolingThresholds.BaselineDays.ToString(CultureInfo.InvariantCulture))
+          Text = ready ? Tr("Baseline complete") : string.Format(CultureInfo.InvariantCulture,
+            TrNFormat(CoolingThresholds.BaselineDays, "{0} of {1} day", "{0} of {1} days"), Math.Max(0, bestDays),
+            CoolingThresholds.BaselineDays)
         }
       };
       result.Summary = Summarize(result, bands);

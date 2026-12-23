@@ -8,6 +8,7 @@
 
 */
 
+using System;
 using System.Collections.Generic;
 using OpenHardwareMonitor.Hardware.Maintenance;
 using Xunit;
@@ -142,6 +143,18 @@ namespace OpenHardwareMonitor.Tests {
       Assert.Contains(list, h => h.Title == "Game lab");
       Assert.Same(list, ReleaseHighlights.For(SemanticVersion.Parse("1.1.2")));
       Assert.NotSame(list, ReleaseHighlights.For(SemanticVersion.Parse("1.0.1")));
+    }
+
+    /// <summary>
+    /// 1.1.3 stops changing fans on unverified hardware, so an update must say
+    /// that first, not repeat the news of 1.1.
+    /// </summary>
+    [Fact]
+    public void Version113TellsAboutTheFansFirst() {
+      IReadOnlyList<ReleaseHighlight> list = ReleaseHighlights.For(SemanticVersion.Parse("1.1.3"));
+      Assert.NotSame(ReleaseHighlights.For(SemanticVersion.Parse("1.1.2")), list);
+      Assert.Contains("Fans", list[0].Title, StringComparison.Ordinal);
+      Assert.Contains("Experimental fan control", list[0].Text, StringComparison.Ordinal);
     }
   }
 }

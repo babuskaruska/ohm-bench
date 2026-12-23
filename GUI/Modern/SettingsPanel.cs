@@ -835,8 +835,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
       SettingRow row = AddRow(title, describe != null ? describe() : description, button,
         visible == null ? null : () => button.Visible = visible());
       row.DescriptionProvider = describe;
-      // A screen reader reads "Reset, Minimum and maximum values" rather than "Reset".
-      button.AccessibleName = buttonText + ", " + title;
+      button.AccessibleTitle = title;
       button.Click += delegate { action(); };
       row.RefreshValues();
     }
@@ -845,7 +844,9 @@ namespace OpenHardwareMonitor.GUI.Modern {
     public void AddEditor(string title, string? description, ModernControl editor) {
       title = Tr(title);
       description = TrOrNull(description);
-      if (string.IsNullOrEmpty(editor.AccessibleName))
+      if (editor is ModernButton button)
+        button.AccessibleTitle = title;
+      else if (string.IsNullOrEmpty(editor.AccessibleName))
         editor.AccessibleName = title;
       AddRow(title, description, editor, null);
     }
@@ -1206,6 +1207,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
         if (text != title) {
           title = text;
           AccessibleName = text;
+          if (editor is ModernButton button)
+            button.AccessibleTitle = text;
           Invalidate();
         }
       }
@@ -1242,24 +1245,43 @@ namespace OpenHardwareMonitor.GUI.Modern {
       get { return editor == null || !editor.Visible ? 0 : editor.GetPreferredSize(Size.Empty).Width; }
     }
 
+    /// <summary>The control goes under the text when the title would not fit beside it (long translations).</summary>
+    private bool IsStacked(int width) {
+      int editorWidth = EditorWidth;
+      if (editorWidth == 0)
+        return false;
+      int titleWidth = TextRenderer.MeasureText(title, titleFont!, Size.Empty, Flags | TextFormatFlags.SingleLine).Width;
+      if (!string.IsNullOrEmpty(badge))
+        titleWidth += TextRenderer.MeasureText(Theme.Caption(badge), badgeFont!, Size.Empty,
+          Flags | TextFormatFlags.SingleLine).Width + (int)S(20);
+      return RowLayout.Stacked(width, editorWidth, (int)S(24), titleWidth, !string.IsNullOrEmpty(description), (int)S(130));
+    }
+
+    private int TextWidth(int width, bool stacked) {
+      return stacked ? width : Math.Max(80, width - EditorWidth - (int)S(24));
+    }
+
     public int MeasureHeight(int width) {
       EnsureFonts();
-      int textWidth = Math.Max(80, width - EditorWidth - (int)S(24));
+      bool stacked = IsStacked(width);
+      int textWidth = TextWidth(width, stacked);
       int textHeight = titleFont!.Height;
       if (!string.IsNullOrEmpty(description))
         textHeight += (int)S(2) + TextRenderer.MeasureText(description, descriptionFont!,
           new Size(textWidth, int.MaxValue), Flags | TextFormatFlags.WordBreak).Height;
       int editorHeight = editor == null ? 0 : editor.GetPreferredSize(Size.Empty).Height;
-      return Math.Max(textHeight, editorHeight) + (int)S(24);
+      return (stacked ? textHeight + (int)S(8) + editorHeight : Math.Max(textHeight, editorHeight)) + (int)S(24);
     }
 
     protected override void OnLayout(LayoutEventArgs levent) {
       base.OnLayout(levent);
       if (editor == null)
         return;
+      EnsureFonts();
       Size size = editor.GetPreferredSize(Size.Empty);
-      editor.Bounds = new Rectangle(Width - size.Width, (Height - size.Height) / 2,
-        size.Width, size.Height);
+      editor.Bounds = IsStacked(Width)
+        ? new Rectangle(0, Height - (int)S(12) - size.Height, Math.Min(size.Width, Width), size.Height)
+        : new Rectangle(Width - size.Width, (Height - size.Height) / 2, size.Width, size.Height);
     }
 
     protected override void OnPaint(PaintEventArgs e) {
@@ -1268,7 +1290,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
       g.Clear(theme.Surface);
       // Rows are separated by hairlines, like the lines of a spec sheet.
       g.DrawLine(PaintCache.Pen(theme.Border, Math.Max(1f, S(1))), 0, 0, Width, 0);
-      int textWidth = Math.Max(80, Width - EditorWidth - (int)S(24));
+      bool stacked = IsStacked(Width);
+      int textWidth = TextWidth(Width, stacked);
       int textHeight = titleFont!.Height;
       Size descriptionSize = Size.Empty;
       if (!string.IsNullOrEmpty(description)) {
@@ -1276,7 +1299,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
           new Size(textWidth, int.MaxValue), Flags | TextFormatFlags.WordBreak);
         textHeight += (int)S(2) + descriptionSize.Height;
       }
-      int y = (Height - textHeight) / 2;
+      int y = stacked ? (int)S(12) : (Height - textHeight) / 2;
       int titleWidth = textWidth;
       Size badgeSize = Size.Empty;
       if (!string.IsNullOrEmpty(badge)) {

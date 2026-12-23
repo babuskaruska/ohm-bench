@@ -111,6 +111,19 @@ namespace OpenHardwareMonitor.Tests {
     }
 
     [Fact]
+    public void GermanNounsKeepTheirCapitalInsideASentence() {
+      using (Translations.Scope(Shipping("de"))) {
+        Assert.Equal("Datenträger", Localizer.InSentence("Datenträger"));
+        Assert.Equal("Leistung wird nicht gemessen.", Localizer.AfterColon("Leistung wird nicht gemessen."));
+      }
+      using (Translations.Scope(Shipping("et"))) {
+        Assert.Equal("ülekuumenemine", Localizer.InSentence("Ülekuumenemine"));
+        Assert.Equal("näidud puuduvad.", Localizer.AfterColon("Näidud puuduvad."));
+        Assert.Equal("SMART puudub.", Localizer.AfterColon("SMART puudub."));
+      }
+    }
+
+    [Fact]
     public void ScopesNestAndRestore() {
       Catalog a = Load("{\"language\":\"aa\",\"strings\":{\"Fans\":\"A\"}}");
       Catalog b = Load("{\"language\":\"bb\",\"strings\":{\"Fans\":\"B\"}}");
@@ -175,6 +188,30 @@ namespace OpenHardwareMonitor.Tests {
         }
       }
       Assert.True(seen.Count > 4000);
+    }
+
+    /// <summary>
+    /// A text with plural forms has no single translation: Tr and TrF do not
+    /// find it and show English ("0 of 7 days" on an Estonian Health page).
+    /// It needs TrN or TrNFormat.
+    /// </summary>
+    [Fact]
+    public void ATextWithPluralFormsIsNeverAskedForAsAPlainText() {
+      string root = RepositoryRoot();
+      using JsonDocument doc = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root, "Resources", "Lang", "en-template.json")));
+      var plurals = new HashSet<string>(StringComparer.Ordinal);
+      foreach (JsonProperty p in doc.RootElement.GetProperty("strings").EnumerateObject())
+        if (p.Value.ValueKind == JsonValueKind.Object)
+          plurals.Add(p.Name);
+      Assert.True(plurals.Count > 100);
+      var call = new System.Text.RegularExpressions.Regex("\\b(?:Tr|TrF|TrOrNull)\\(\\s*\"((?:[^\"\\\\]|\\\\.)*)\"");
+      var wrong = new List<string>();
+      foreach (string folder in new[] { "GUI", "Hardware", "Utilities" })
+        foreach (string file in Directory.EnumerateFiles(Path.Combine(root, folder), "*.cs", SearchOption.AllDirectories))
+          foreach (System.Text.RegularExpressions.Match m in call.Matches(File.ReadAllText(file)))
+            if (plurals.Contains(m.Groups[1].Value.Replace("\\\"", "\"")))
+              wrong.Add(Path.GetFileName(file) + ": " + m.Groups[1].Value);
+      Assert.Empty(wrong);
     }
 
     [Theory]

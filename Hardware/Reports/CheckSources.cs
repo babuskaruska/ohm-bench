@@ -214,7 +214,7 @@ namespace OpenHardwareMonitor.Hardware.Reports {
       if (!IsConcern(loser) || loser.Headline == winner.Headline)
         return winner;
       HealthItem merged = Copy(winner);
-      merged.Evidence.Add(TrF("Also ({0}): {1}", HealthReport.ConfidenceText(loser.Confidence).ToLowerInvariant(), loser.Headline));
+      merged.Evidence.Add(TrF("Also ({0}): {1}", InSentence(HealthReport.ConfidenceText(loser.Confidence)), loser.Headline));
       return merged;
     }
 

@@ -312,16 +312,25 @@ namespace OpenHardwareMonitor.GUI.Modern {
         segments = Array.Empty<RectangleF>();
         return;
       }
-      float padding = S(14);
+      float labels = 0;
+      int[] widths = new int[items.Length];
+      for (int i = 0; i < items.Length; i++) {
+        widths[i] = TextRenderer.MeasureText(items[i], SemiboldFont, Size.Empty, TextFlags).Width;
+        labels += widths[i];
+      }
+      naturalWidth = labels + 2 * items.Length * S(14) + S(6);
+      float padding = RowLayout.ChoicePadding(S(14), S(5), Width - S(6), labels, items.Length);
       float x = S(3);
       segments = new RectangleF[items.Length];
       for (int i = 0; i < items.Length; i++) {
-        Size text = TextRenderer.MeasureText(items[i], SemiboldFont, Size.Empty, TextFlags);
-        float width = text.Width + 2 * padding;
+        float width = widths[i] + 2 * padding;
         segments[i] = new RectangleF(x, S(3), width, Height - S(6));
         x += width;
       }
     }
+
+    // As wide as the labels ask for; Layout uses less when the bar is narrower.
+    private float naturalWidth;
 
     private void MovePill(bool animate) {
       if (selectedIndex < 0 || selectedIndex >= segments.Length)
@@ -343,7 +352,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
 
     public override Size GetPreferredSize(Size proposedSize) {
       Layout();
-      float width = segments.Length > 0 ? segments[segments.Length - 1].Right + S(3) : S(40);
+      float width = segments.Length > 0 ? naturalWidth : S(40);
       return new Size((int)Math.Ceiling(width), (int)Math.Round(S(34)));
     }
 
@@ -770,12 +779,26 @@ namespace OpenHardwareMonitor.GUI.Modern {
 
     public ButtonKind Kind { get; set; } = ButtonKind.Secondary;
 
+    private string? accessibleTitle;
+
+    /// <summary>
+    /// What the button belongs to, such as the title of its settings row: a
+    /// screen reader reads "Reset, Minimum and maximum values", not "Reset".
+    /// </summary>
+    public string? AccessibleTitle {
+      get { return accessibleTitle; }
+      set {
+        accessibleTitle = value;
+        AccessibleName = string.IsNullOrEmpty(value) ? Text : Text + ", " + value;
+      }
+    }
+
     [System.Diagnostics.CodeAnalysis.AllowNull]
     public override string Text {
       get { return base.Text; }
       set {
         base.Text = value;
-        AccessibleName = value;
+        AccessibleTitle = accessibleTitle;
         Invalidate();
       }
     }

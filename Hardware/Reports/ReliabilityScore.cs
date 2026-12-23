@@ -233,7 +233,7 @@ namespace OpenHardwareMonitor.Hardware.Reports {
         double score = PartScore(points);
         if (double.IsNaN(score)) {
           part.Explanation = TrF("Not measured: {0}", firstMissing ?? missing);
-          section.NotMeasured.Add(name + ": " + LowerFirst(firstMissing ?? missing));
+          section.NotMeasured.Add(name + ": " + AfterColon(firstMissing ?? missing));
           section.Parts.Add(part);
           continue;
         }
@@ -290,7 +290,7 @@ namespace OpenHardwareMonitor.Hardware.Reports {
         : section.DataDays >= 14 && measuredWeight >= 60 ? HealthConfidence.Medium : HealthConfidence.Low;
       List<string> measured = new List<string>(), open = new List<string>();
       foreach (ReliabilityPart p in section.Parts)
-        (p.Score.HasValue ? measured : open).Add(p.Name.ToLowerInvariant());
+        (p.Score.HasValue ? measured : open).Add(InSentence(p.Name));
       section.Summary = open.Count > 0
         ? TrF("From {0} days of readings of {1}; {2} not measured.", section.DataDays.ToString(C), JoinAnd(measured), JoinAnd(open))
         : TrF("From {0} days of readings of {1}. Every part was measured.", section.DataDays.ToString(C), JoinAnd(measured));
@@ -321,12 +321,6 @@ namespace OpenHardwareMonitor.Hardware.Reports {
       if (words.Count <= 1)
         return string.Join("", words);
       return string.Join(", ", words.GetRange(0, words.Count - 1)) + Tr(" and ") + words[words.Count - 1];
-    }
-
-    private static string LowerFirst(string text) {
-      if (text.Length < 2 || !char.IsUpper(text[0]) || char.IsUpper(text[1]))
-        return text;
-      return char.ToLowerInvariant(text[0]) + text.Substring(1);
     }
   }
 }

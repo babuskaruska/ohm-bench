@@ -345,8 +345,14 @@ namespace OpenHardwareMonitor.GUI.Modern {
       if (Visible && HasCategories) {
         if (prepareTimer == null) {
           prepareTimer = new Timer { Interval = 60 };
-          prepareTimer.Tick += delegate { PrepareStep(); };
+          prepareTimer.Tick += delegate {
+            prepareTimer.Interval = 60;
+            PrepareStep();
+          };
         }
+        // A step can take a fifth of a second; the first waits until the page
+        // has finished sliding in, or the transition visibly stops.
+        prepareTimer.Interval = 450;
         prepareTimer.Start();
       } else {
         prepareTimer?.Stop();

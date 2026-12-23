@@ -34,7 +34,8 @@ namespace OpenHardwareMonitor.GUI.Modern {
   public sealed class PcsPanel : UserControl {
 
     private const TextFormatFlags Flags = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix |
-      TextFormatFlags.SingleLine;
+      // The list scrolls by moving the graphics origin; without this the text stays behind.
+      TextFormatFlags.SingleLine | TextFormatFlags.PreserveGraphicsTranslateTransform;
     private static string PlainTextWarning => Tr("There is no HTTPS on the local web server, so pairing codes and " +
       "readings travel unencrypted on your network. Pair only on a network you trust.");
 
@@ -605,7 +606,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
           TextRenderer.DrawText(g, problem, body, Rectangle.Round(new RectangleF(x, y, right - x, r.Bottom - y - pad)),
             state.Status == RemoteStatus.Waiting ? T.TextTertiary : T.ForSeverity(severity),
             TextFormatFlags.NoPadding | TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix |
-            TextFormatFlags.EndEllipsis);
+            TextFormatFlags.EndEllipsis | TextFormatFlags.PreserveGraphicsTranslateTransform);
           AddHit(r);
           return;
         }

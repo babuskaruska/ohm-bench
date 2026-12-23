@@ -60,6 +60,14 @@ namespace OpenHardwareMonitor.GUI.Modern {
         sensorName.Substring(4) : sensorName;
       if (name.Length > 1)
         name = name.Substring(0, 1) + name.Substring(1).ToLowerInvariant();
+      // Whole phrases for the usual ones: a name put into "{0} engine" stayed
+      // English in the other languages.
+      switch (name) {
+        case "Copy": return Tr("Copy engine");
+        case "Video decode": return Tr("Video decode engine");
+        case "Video encode": return Tr("Video encode engine");
+        case "Compute": return Tr("Compute engine");
+      }
       return TrF("{0} engine", name.Replace("3d", "3D", StringComparison.Ordinal));
     }
 

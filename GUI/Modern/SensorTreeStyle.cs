@@ -68,6 +68,14 @@ namespace OpenHardwareMonitor.GUI.Modern {
 
       TreeColumn.FlatHeaders = true;
       TreeColumn.CaptionHeaders = true;
+      TreeColumn.HeaderCaption = header => header switch {
+        "Sensor" => Tr("Sensor"),
+        "Value" => Tr("Value"),
+        "Min" => Tr("Min"),
+        "Max" => Tr("Max"),
+        "Average" => Tr("Average"),
+        _ => header
+      };
       TreeColumn.HeaderBackground = theme.Background;
       TreeColumn.HeaderForeground = theme.Text;
       style.ApplyMetrics();

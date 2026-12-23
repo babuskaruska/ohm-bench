@@ -68,6 +68,12 @@ namespace Aga.Controls.Tree
 			}
 		}
 
+		/// <summary>
+		/// The words shown for a header, such as its translation. The Header itself
+		/// stays as it is: applications store column widths under it.
+		/// </summary>
+		public static Func<string, string> HeaderCaption { get; set; }
+
 		private string _tooltipText;
 		[Localizable(true)]
 		public string TooltipText
@@ -257,7 +263,9 @@ namespace Aga.Controls.Tree
 				innerBounds.Width -= (SortMarkSize.Width + SortOrderMarkMargin);
 
             font = HeaderFont ?? font;
-            string header = CaptionHeaders ? (Header ?? "").ToUpperInvariant() : Header;
+            string header = HeaderCaption != null && Header != null ? HeaderCaption(Header) : Header;
+            if (CaptionHeaders)
+                header = (header ?? "").ToUpperInvariant();
             Size maxTextSize = TextRenderer.MeasureText(gr, header, font, innerBounds.Size, TextFormatFlags.NoPadding);
 			Size textSize = TextRenderer.MeasureText(gr, header, font, innerBounds.Size, _baseHeaderFlags);
 

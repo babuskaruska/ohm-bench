@@ -665,7 +665,8 @@ namespace OpenHardwareMonitor.Tests {
       DiscoveryPacket packet = new DiscoveryPacket(id, 8085, PcDisplayName.ForAnnouncement("", id));
       string text = Encoding.UTF8.GetString(packet.ToBytes());
       Assert.Contains("name=OHM Bench PC 3F2A\n", text);
-      Assert.DoesNotContain(Environment.MachineName, text, StringComparison.OrdinalIgnoreCase);
+      // The name of this PC may itself be a word of the fixed text, such as "PC".
+      Assert.DoesNotContain(Environment.MachineName, text.Replace("OHM Bench PC 3F2A", ""), StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]

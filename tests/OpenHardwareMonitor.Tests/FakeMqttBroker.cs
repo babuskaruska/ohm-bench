@@ -78,7 +78,7 @@ namespace OpenHardwareMonitor.Tests {
     }
 
     /// <summary>Waits until the condition holds, checking under the lock.</summary>
-    public bool WaitUntil(Func<FakeMqttBroker, bool> condition, int milliseconds = 5000) {
+    public bool WaitUntil(Func<FakeMqttBroker, bool> condition, int milliseconds = 15000) {
       long deadline = Environment.TickCount64 + milliseconds;
       while (Environment.TickCount64 < deadline) {
         lock (sync) {

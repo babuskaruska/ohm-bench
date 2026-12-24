@@ -122,7 +122,7 @@ namespace OpenHardwareMonitor.GUI.Modern {
         "© 2009-2020 Michael Möller, © 2020-2026 contributors. Formerly Open Hardware Monitor 2026, " +
         "a fork of Open Hardware Monitor by Michael Möller.");
       legal.AddButton("Mozilla Public License 2.0", "The licence of OHM Bench and the bundled components.",
-        "Read", () => {
+        "Open", () => {
           string license = Path.Combine(AppContext.BaseDirectory, "License.html");
           if (File.Exists(license))
             ShellLauncher.OpenFile(license);

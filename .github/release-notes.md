@@ -1,5 +1,3 @@
-> **Release candidate.** A pre-release for testers: the updater does not offer it. Install it by hand from the files below. Remove this paragraph for the final 1.1.3.
-
 OHM Bench 1.1.3 is a trust and safety release: one name everywhere, fan control only where it is verified unless you say otherwise, and features that run as administrator no longer trust files other programs can change. OHM Bench is a **public beta**.
 
 ## Update by hand once
@@ -29,6 +27,10 @@ The files are not code-signed yet (the SignPath Foundation asks for a better-kno
 - **Stability tests are marked experimental**, on the Test page and on every new certificate (page, image and data), because no run has yet caught a real faulty part. Certificates from 1.1.2 and earlier still verify.
 - **Security hardening of everything that runs as administrator**, including Start with Windows, updates, alert programs, the data folder, the PawnIO setup and remote web access. Details are in a security advisory published with the final 1.1.3.
 - **Start with Windows** now starts a copy in `Program Files\OHM Bench`, made only after checking it against this release's signed checksums. A development build cannot be checked, says so, and leaves the option off.
+
+## New language: Brazilian Portuguese
+
+OHM Bench now also speaks **português (Brasil)**, translated by [@thales8461](https://github.com/thales8461). Thank you! Choose it under Settings › General › Language; it applies after a restart. If something reads oddly, tell us in an issue.
 
 ## Certificates
 

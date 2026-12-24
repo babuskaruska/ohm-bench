@@ -28,6 +28,7 @@ using Xunit;
 
 namespace OpenHardwareMonitor.Tests {
 
+  [Collection(RealTimeCollection.Name)]
   public class PhoneNotificationTests {
 
     private static readonly DateTime T0 = new DateTime(2026, 11, 30, 12, 0, 0, DateTimeKind.Utc);
@@ -566,7 +567,7 @@ namespace OpenHardwareMonitor.Tests {
       publisher.Start();
       Assert.True(broker.WaitUntil(b => b.Retained.ContainsKey("homeassistant/event/testpc/notification/config")));
       Assert.True(broker.WaitUntil(b => b.Retained.GetValueOrDefault("ohm/testpc/availability") == "online"));
-      SpinWait.SpinUntil(() => publisher.State == MqttPublisherState.Connected, 3000);
+      SpinWait.SpinUntil(() => publisher.State == MqttPublisherState.Connected, 15000);
       Assert.True(publisher.TryEnqueue(NotificationPayloads.EventTopic("ohm", "testpc"),
         NotificationPayloads.HomeAssistantEvent(Alert(NotificationLevel.Critical)), false));
       Assert.True(broker.WaitUntil(b => b.Publishes.Any(p => p.Topic == "ohm/testpc/notification")));

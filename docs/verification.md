@@ -49,7 +49,7 @@ was tested with no driver installed:
 | The history page, the alert dialog, Report a problem and the curve editor on screen | ⚠️ not yet tested on screen |
 | Welcome, What is new, result sheets, alert, PawnIO setup and crash dialogs; overview with 2 to 12 modules at 760 to 1600 pixels | ✅ verified (off-screen, light and dark, synthetic hardware for the larger racks) |
 | Every page and dialog of 1.0 (Settings categories and search, Test page states, certificates, reports, comparison, diagnostic bundle, Trust and privacy, calibration wizard, alert actions, sensor customization, backup and restore sheets, safe mode banner, portable rows, Energy and Health) at 760, 1120 and 1600 pixels | ✅ verified (off-screen, light and dark, sample data); Settings search, backup and restore, the safe mode banner, Energy, Health, Game lab and Timeline also used in the running application with the test PC's real data; ⚠️ the rest not yet clicked through |
-| Display scaling above 100 % with the Bench interface | ⚠️ not yet tested (the code was audited; off-screen renders cannot change the DPI) |
+| Display scaling above 100 % with the Bench interface | ✅ verified at 125 % and 150 % on the test PC (1.1.3 release candidate) |
 | Keyboard paths: Ctrl+1 to Ctrl+8, Esc and F10 in the running application | ✅ verified |
 | Tab order in dialogs and screen reader names | ⚠️ checked in the code; not yet tried with a screen reader |
 | Stability tests: processor, core by core, memory, graphics card (D3D11 compute and video memory) and power, short runs on the test PC with 0 errors | ✅ verified (8 to 15 s runs) and unit tests |
@@ -76,7 +76,7 @@ was tested with no driver installed:
 | Fan control switch: switching off in the running application handed control back and was logged | ✅ verified |
 | Installing an update in place, and automatic updates: download, checksum, staging and file swap | ✅ unit tests and an end-to-end run of the real executable (an update from GitHub needs the next release) |
 | Run On Windows Startup: turning it on created the logon task (highest privileges, no time limit), a new start read it back as on, turning it off removed it | ✅ verified up to 1.1.2 (requires administrator) |
-| Run On Windows Startup from 1.1.3: the task starts the copy in Program Files, made after checking the signed checksums; an older task is moved to it; turning it off removes the copy | ✅ unit tests; on the test PC a 1.1.3 development build moved the 1.1.1 task off the executable on the Desktop, refused to make a copy it could not check against a signed release, said so and turned the option off; ⚠️ a copy made from a signed release and a real sign-in not yet verified |
+| Run On Windows Startup from 1.1.3: the task starts the copy in Program Files, made after checking the signed checksums; an older task is moved to it; turning it off removes the copy | ✅ unit tests; on the test PC a 1.1.3 development build moved the 1.1.1 task off the executable on the Desktop, refused to make a copy it could not check against a signed release, said so and turned the option off; with the signed release candidate it started after signing out and in (test PC) |
 | Remote web access with token | ✅ unit tests of the access check (this PC, other devices, wrong or missing token, DNS rebinding) and of New pairing code (1.1.3); ⚠️ not yet tested from another device |
 | GPU engine loads and video memory through D3D (RTX 3070, without administrator rights): matches Windows' own counters | ✅ verified |
 | Network adapters: speed and data transferred | ✅ verified |

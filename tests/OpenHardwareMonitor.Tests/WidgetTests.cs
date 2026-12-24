@@ -522,7 +522,7 @@ namespace OpenHardwareMonitor.Tests {
       Assert.Equal("64 °C", feed.Hero.ToString());
       Dictionary<string, string> rows = feed.Rows.ToDictionary(r => r.Label, r => r.Value.Text);
       Assert.Equal("12 %", rows["Load"]);
-      Assert.Equal("5.50 GHz", rows["Clock"]); // the fastest core, not the bus
+      Assert.Equal(5.5.ToString("0.00") + " GHz", rows["Clock"]); // the fastest core, not the bus
       Assert.Equal("42 W", rows["Power"]);
       Assert.Equal("70 °C", rows["Hottest core"]);
       Assert.NotNull(feed.Spark);

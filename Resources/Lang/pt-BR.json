@@ -84,7 +84,7 @@
     "Alert program did not start": "O programa de alerta não iniciou",
     "A sound, or sleep or shut down after a countdown, when a built-in alert fires. None set.": "Um som, ou suspender ou desligar após uma contagem regressiva, quando um alerta interno é disparado. Nenhuma ação definida.",
     "{0} rules have actions. Sleep and shut down wait 60 seconds so you can cancel.": {
-      "one": "1 regra tem ações. Suspender e desligar aguardam 60 segundos para você poder cancelar.",
+      "one": "{0} regra tem ações. Suspender e desligar aguardam 60 segundos para você poder cancelar.",
       "other": "{0} regras têm ações. Suspender e desligar aguardam 60 segundos para você poder cancelar."
     },
     "Watching and notifications": "Monitoramento e notificações",
@@ -122,7 +122,7 @@
     "This PC's downloads (and uploads, if they count) reach 80 % and then 100 % of the monthly data cap set under Network data usage. Once each per billing cycle.": "Os downloads deste PC (e os uploads, se contarem) atingem 80 % e depois 100 % da franquia mensal de dados definida em Uso de dados da rede. Uma vez de cada, por ciclo de cobrança.",
     "Alert when a sensor you choose goes above or below a value, with a sound, a program, sleep or shut down if you like.": "Alerta quando um sensor que você escolher fica acima ou abaixo de um valor, com um som, um programa, suspender ou desligar, se quiser.",
     "{0} rules.": {
-      "one": "1 regra.",
+      "one": "{0} regra.",
       "other": "{0} regras."
     },
     "None since OHM Bench started.": "Nenhum desde que o OHM Bench foi iniciado.",
@@ -378,7 +378,7 @@
     "Use saved fan settings after a crash": "Usar as configurações salvas das ventoinhas após uma falha",
     "When off, fans stay on automatic control after the app closed unexpectedly, until you turn fan control on again.": "Quando desativado, as ventoinhas ficam no controle automático depois que o app fecha inesperadamente, até você ativar o controle das ventoinhas de novo.",
     "fan crash watchdog safety automatic": "ventoinha falha watchdog segurança automático",
-    "{0} reached {1} °C, so its fan was set to full speed. The fan curve takes over again once it has cooled down.": "{0} atingiu {1} °C, então a ventoinha foi definida para a velocidade máxima. A curva da ventoinha volta a valer depois que esfriar.",
+    "{0} reached {1}, so its fan was set to full speed. The fan curve takes over again once it has cooled down.": "{0} atingiu {1}, então a ventoinha foi definida para a velocidade máxima. A curva da ventoinha volta a valer depois que esfriar.",
     "Experimental fan control": "Controle experimental das ventoinhas",
     "Fan control on this hardware has not been checked on a real PC yet. A wrong setting could stop a fan or leave it at one speed while the temperature rises.": "O controle das ventoinhas neste hardware ainda não foi verificado em um PC real. Uma configuração errada pode parar uma ventoinha ou deixá-la em uma só velocidade enquanto a temperatura sobe.",
     "Watch the fan speeds after each change. If a fan stops or does not respond, set it to automatic or turn this off; closing OHM Bench also hands every fan back to the motherboard.": "Observe as velocidades das ventoinhas após cada alteração. Se uma ventoinha parar ou não responder, coloque-a no automático ou desative esta opção; fechar o OHM Bench também devolve todas as ventoinhas à placa-mãe.",
@@ -439,7 +439,7 @@
     "Waiting for a game.": "Aguardando um jogo.",
     "No sessions recorded yet.": "Nenhuma sessão gravada ainda.",
     "{0} sessions recorded.": {
-      "one": "1 sessão gravada.",
+      "one": "{0} sessão gravada.",
       "other": "{0} sessões gravadas."
     },
     "Delete the game sessions?": "Excluir as sessões de jogo?",
@@ -507,7 +507,7 @@
     "Processor and graphics temperatures, load and power, fans, memory and drives": "Temperaturas, carga e consumo do processador e da placa de vídeo, ventoinhas, memória e unidades",
     "Publish to MQTT": "Publicar no MQTT",
     "Test connection": "Testar conexão",
-    "Test": "Testar",
+    "Test": "Teste",
     "Connects once with these settings and reports the result.": "Conecta uma vez com essas configurações e informa o resultado.",
     "Shows chosen sensors on top of games through RivaTuner Statistics Server (RTSS), which must be running.": "Mostra os sensores escolhidos sobre os jogos por meio do RivaTuner Statistics Server (RTSS), que precisa estar em execução.",
     "Show sensors in games": "Mostrar sensores nos jogos",
@@ -550,7 +550,7 @@
     "Log to file": "Registrar em arquivo",
     "Language": "Idioma",
     "The language of the interface. Numbers and dates follow it too. Takes effect the next time OHM Bench starts.": "O idioma da interface. Números e datas também o seguem. Entra em vigor na próxima vez que o OHM Bench iniciar.",
-    "language english eesti polski deutsch translation": "idioma english eesti polski deutsch português tradução",
+    "language english eesti polski deutsch português brasil translation": "idioma english eesti polski deutsch português brasil português tradução",
     "Restart to apply": "Reinicie para aplicar",
     "OHM Bench is also available in {0}.": "O OHM Bench também está disponível em {0}.",
     "Use {0}": "Usar {0}",
@@ -1513,7 +1513,7 @@
     "© 2009-2020 Michael Möller, © 2020-2026 contributors. Formerly Open Hardware Monitor 2026, a fork of Open Hardware Monitor by Michael Möller.": "© 2009-2020 Michael Möller, © 2020-2026 colaboradores. Antigo Open Hardware Monitor 2026, um fork do Open Hardware Monitor de Michael Möller.",
     "Mozilla Public License 2.0": "Mozilla Public License 2.0",
     "The licence of OHM Bench and the bundled components.": "A licença do OHM Bench e dos componentes incluídos.",
-    "Read": "Ler",
+    "Read": "Leitura",
     "Project": "Projeto",
     "Source code, issues and discussions on GitHub.": "Código-fonte, issues e discussões no GitHub.",
     "VERSION  ·  .NET {0}": "VERSION  ·  .NET {0}",
@@ -1756,7 +1756,7 @@
     "More hysteresis": "Mais histerese",
     "Fan curve editor": "Editor da curva da ventoinha",
     "A sensor that is not available": "Um sensor que não está disponível",
-    "Hysteresis {0} °C": "Histerese {0} °C",
+    "Hysteresis {0}": "Histerese {0}",
     "No temperature sensors are available": "Nenhum sensor de temperatura disponível",
     "Immediate": "Imediato",
     "{0} s from 0 to 100 %": "{0} s de 0 a 100 %",
@@ -1783,7 +1783,7 @@
       "one": "{0} ponto",
       "other": "{0} pontos"
     },
-    "Point {0} of {1}: {2:0} °C, {3:0} %": "Ponto {0} de {1}: {2:0} °C, {3:0} %",
+    "Point {0} of {1}: {2}, {3:0} %": "Ponto {0} de {1}: {2}, {3:0} %",
     "Too slow to keep turning": "Lenta demais para continuar girando",
     "Result": "Resultado",
     "Temperatures the curve follows": "Temperaturas que a curva segue",
@@ -1804,7 +1804,7 @@
     "First your current setting is watched under the load until the temperature settles. Then the fan runs at full speed, then slower in steps, down to {0:0} %, the card's minimum for this fan. Below it a card with a zero-RPM mode may stop the fan, so the run and the curve never go lower.": "Primeiro, a sua configuração atual é observada sob a carga até a temperatura se estabilizar. Depois, a ventoinha gira na velocidade máxima e então mais devagar, em etapas, até {0:0} %, o mínimo da placa para esta ventoinha. Abaixo disso, uma placa com modo zero RPM pode parar a ventoinha, então a execução e a curva nunca descem mais.",
     "First your current setting is watched under the load until the temperature settles. Then the fan runs at full speed, then slower in steps, down to {0:0} %, the slowest speed it reliably starts at (from its calibration). It never goes lower.": "Primeiro, a sua configuração atual é observada sob a carga até a temperatura se estabilizar. Depois, a ventoinha gira na velocidade máxima e então mais devagar, em etapas, até {0:0} %, a menor velocidade em que ela parte com segurança (segundo a calibração). Ela nunca desce mais.",
     "First your current setting is watched under the load until the temperature settles. Then the fan runs at full speed, then slower in steps.": "Primeiro, a sua configuração atual é observada sob a carga até a temperatura se estabilizar. Depois, a ventoinha gira na velocidade máxima e então mais devagar, em etapas.",
-    "The run stops at once, ends the load and gives the fan its previous setting back if a temperature comes within 5 °C of its limit (processor {0:0} °C, graphics card 90 °C, its hot spot 105 °C), a reading is lost, the fan stops, something else changes the fan, or you cancel. The fan watchdog keeps watching throughout.": "A execução para imediatamente, encerra a carga e devolve à ventoinha a configuração anterior se uma temperatura chegar a 5 °C do seu limite (processador {0:0} °C, placa de vídeo 90 °C, seu hot spot 105 °C), se uma leitura for perdida, se a ventoinha parar, se outra coisa alterar a ventoinha ou se você cancelar. O watchdog das ventoinhas continua vigiando o tempo todo.",
+    "The run stops at once, ends the load and gives the fan its previous setting back if a temperature comes within {0} of its limit (processor {1}, graphics card {2}, its hot spot {3}), a reading is lost, the fan stops, something else changes the fan, or you cancel. The fan watchdog keeps watching throughout.": "A execução para imediatamente, encerra a carga e devolve à ventoinha a configuração anterior se uma temperatura chegar a {0} do seu limite (processador {1}, placa de vídeo {2}, seu hot spot {3}), se uma leitura for perdida, se a ventoinha parar, se outra coisa alterar a ventoinha ou se você cancelar. O watchdog das ventoinhas continua vigiando o tempo todo.",
     "Nothing is applied until you confirm the result, and your previous setting can be put back with one click.": "Nada é aplicado até você confirmar o resultado, e a sua configuração anterior pode ser restaurada com um clique.",
     "The test load runs the stress test's graphics card test at a moderate level (the card works about 70 % of the time). The card gets warm and the fan loud at full speed; that is expected.": "A carga de teste executa o teste de placa de vídeo do teste de estresse em nível moderado (a placa trabalha cerca de 70 % do tempo). A placa esquenta e a ventoinha fica barulhenta na velocidade máxima; isso é esperado.",
     "The test load keeps every processor thread busy at a moderate level (the stress test's medium data). The PC gets warm and the fan loud at full speed; that is expected.": "A carga de teste mantém todos os threads do processador ocupados em nível moderado (os dados médios do teste de estresse). O PC esquenta e a ventoinha fica barulhenta na velocidade máxima; isso é esperado.",
@@ -1815,9 +1815,9 @@
     "{0} of about {1}": "{0} de cerca de {1}",
     "Your setting: measuring…": "Sua configuração: medindo…",
     "Step {0}: measuring at {1:0} %…": "Etapa {0}: medindo em {1:0} %…",
-    "The curve keeps {0:0} °C with {1:0} °C to spare under the load of the run ({2}). A heavier load gets more cooling: the curve reaches full speed at {3:0} °C.": "A curva mantém {0:0} °C com {1:0} °C de margem sob a carga da execução ({2}). Uma carga mais pesada recebe mais refrigeração: a curva chega à velocidade máxima em {3:0} °C.",
-    "Check of the model: it puts your setting at {0:0.0} °C; measured {1:0.0} °C.": "Verificação do modelo: ele prevê {0:0.0} °C para a sua configuração; medido {1:0.0} °C.",
-    "Model: {0}; fit uncertainty about {1:0.0} °C.": "Modelo: {0}; incerteza do ajuste de cerca de {1:0.0} °C.",
+    "The curve keeps {0} with {1} to spare under the load of the run ({2}). A heavier load gets more cooling: the curve reaches full speed at {3}.": "A curva mantém {0} com {1} de margem sob a carga da execução ({2}). Uma carga mais pesada recebe mais refrigeração: a curva chega à velocidade máxima em {3}.",
+    "Check of the model: it puts your setting at {0}; measured {1}.": "Verificação do modelo: ele prevê {0} para a sua configuração; medido {1}.",
+    "Model: {0}; fit uncertainty about {1}.": "Modelo: {0}; incerteza do ajuste de cerca de {1}.",
     "Your sound meter (optional)": "Seu medidor de som (opcional)",
     "dB(A) before and after": "dB(A) antes e depois",
     "nothing has been applied": "nada foi aplicado",
@@ -1841,7 +1841,7 @@
     "after": "depois",
     "Sound level after, dB(A)": "Nível de som depois, dB(A)",
     "Temperature and fan duty during the run": "Temperatura e ciclo de trabalho da ventoinha durante a execução",
-    "{0:0.0} °C at {1:0} %, after {2:0} s": "{0:0.0} °C a {1:0} %, após {2:0} s",
+    "{0} at {1:0} %, after {2:0} s": "{0} a {1:0} %, após {2:0} s",
     "Fan duty": "Ciclo de trabalho da ventoinha",
     "Target": "Alvo",
     "Step": "Etapa",
@@ -1868,7 +1868,7 @@
     "The speed of each fan in turn will change for one to two minutes per fan, to find its speed sensor and the slowest speed it keeps turning at. A motherboard fan may stop for a few seconds.": "A velocidade de cada ventoinha, uma de cada vez, vai variar por um a dois minutos por ventoinha, para encontrar o sensor de velocidade e a menor velocidade em que ela continua girando. Uma ventoinha da placa-mãe pode parar por alguns segundos.",
     "The speed of {0} will change for about 15 seconds, to find its speed sensor.": "A velocidade de {0} vai variar por cerca de 15 segundos, para encontrar o sensor de velocidade.",
     "The speed of each fan in turn will change for about 15 seconds per fan, to find its speed sensor.": "A velocidade de cada ventoinha, uma de cada vez, vai variar por cerca de 15 segundos por ventoinha, para encontrar o sensor de velocidade.",
-    "Afterwards each fan returns to its previous setting. If a processor or graphics temperature passes 80 °C, or anything unexpected happens, the fan goes back to automatic control at once. You can cancel at any time.": "Depois, cada ventoinha volta à configuração anterior. Se a temperatura do processador ou da placa de vídeo passar de 80 °C, ou se algo inesperado acontecer, a ventoinha volta imediatamente ao controle automático. Você pode cancelar a qualquer momento.",
+    "Afterwards each fan returns to its previous setting. If a processor or graphics temperature passes {0}, or anything unexpected happens, the fan goes back to automatic control at once. You can cancel at any time.": "Depois, cada ventoinha volta à configuração anterior. Se a temperatura do processador ou da placa de vídeo passar de {0}, ou se algo inesperado acontecer, a ventoinha volta imediatamente ao controle automático. Você pode cancelar a qualquer momento.",
     "For accurate results, close demanding programs first.": "Para resultados precisos, feche antes os programas pesados.",
     "Detect and calibrate fans": "Detectar e calibrar ventoinhas",
     "Fan detection is already running.": "A detecção de ventoinhas já está em andamento.",
@@ -1899,7 +1899,7 @@
     "Minimum speed not calibrated yet": "Velocidade mínima ainda não calibrada",
     "Keeps turning at every speed, down to {0:0} %": "Continua girando em todas as velocidades, até {0:0} %",
     "Keeps turning down to {0:0} %, starts at {1:0} %": "Continua girando até {0:0} %, parte em {1:0} %",
-    "FAN": "VENTOINHA",
+    "FAN": "VENT.",
     "Experimental": "Experimental",
     "Output {0} %": "Saída {0} %",
     "Output managed by hardware": "Saída gerenciada pelo hardware",
@@ -2079,6 +2079,7 @@
     "Held back per day  ·  minutes, heat on top": "Limitado por dia  ·  minutos, calor em cima",
     "Crashes, power and updates": "Falhas, energia e atualizações",
     "Reads the Windows logs for unexpected restarts, blue screens and driver resets, with what the PC was doing just before each; watches the power supply; and compares the PC before and after a BIOS or graphics driver update. A shared pattern is a hint, never a verdict.": "Lê os logs do Windows em busca de reinicializações inesperadas, telas azuis e redefinições de driver, com o que o PC estava fazendo logo antes de cada uma; monitora a fonte de alimentação; e compara o PC antes e depois de uma atualização do BIOS ou do driver de vídeo. Um padrão em comum é um indício, nunca um veredito.",
+    "Compares each fan's speed at the same setting over weeks: a fan that turns slower, faster, or stops while asked to turn. Only the speed is measured, so a finding is a hint, never a verdict.": "Compara a velocidade de cada ventoinha na mesma configuração ao longo de semanas: uma ventoinha que gira mais devagar, mais rápido ou que para quando deveria girar. Só a velocidade é medida, então uma observação é um indício, nunca um veredito.",
     "Unusual lately": "Incomum recentemente",
     "Temperatures of the last day against the 30 days before, at the same load. Notes, not alarms: a game in a warm room can be the reason.": "Temperaturas do último dia comparadas com as dos 30 dias anteriores, na mesma carga. São observações, não alarmes: um jogo num cômodo quente pode ser o motivo.",
     "Nothing unusual.": "Nada incomum.",
@@ -2341,6 +2342,10 @@
     "Cooling": "Refrigeração",
     "Controller": "Controlador",
     "Favorite sensors": "Sensores favoritos",
+    "Copy engine": "Mecanismo de cópia",
+    "Video decode engine": "Mecanismo de decodificação de vídeo",
+    "Video encode engine": "Mecanismo de codificação de vídeo",
+    "Compute engine": "Mecanismo de computação",
     "{0} engine": "Mecanismo {0}",
     "Data usage": "Uso de dados",
     "All": "Todos",
@@ -2388,7 +2393,7 @@
     "Move to the end": "Mover para o fim",
     "No readings chosen": "Nenhuma leitura escolhida",
     "{0} readings": {
-      "one": "1 leitura",
+      "one": "{0} leitura",
       "other": "{0} leituras"
     },
     "Choose Edit layout, then Choose readings on this module, to pin the readings you watch.": "Escolha Editar layout e depois Escolher leituras neste módulo para fixar as leituras que você acompanha.",
@@ -2510,7 +2515,7 @@
     "restart as administrator": "reiniciar como administrador",
     "{0} and {1}": "{0} e {1}",
     "{0} steps left: {1}. A guided setup does this for you.": {
-      "one": "Falta uma etapa: {1}. Uma configuração guiada faz isso por você.",
+      "one": "Falta {0} etapa: {1}. Uma configuração guiada faz isso por você.",
       "other": "Faltam {0} etapas: {1}. Uma configuração guiada faz isso por você."
     },
     "Working…": "Trabalhando…",
@@ -2530,7 +2535,7 @@
     "Step {0}: {1}": "Etapa {0}: {1}",
     "In progress": "Em andamento",
     "Not done": "Não concluída",
-    "Working": "Funcionando",
+    "Working": "Em andamento",
     "There is no HTTPS on the local web server, so pairing codes and readings travel unencrypted on your network. Pair only on a network you trust.": "Não há HTTPS no servidor web local, então os códigos de pareamento e as leituras trafegam sem criptografia na sua rede. Faça o pareamento só em uma rede confiável.",
     "Pair this PC": "Parear este PC",
     "Other PCs running OHM Bench on your network. Updated every 5 seconds while this page is open; click one to open its dashboard.": "Outros PCs executando o OHM Bench na sua rede. Atualizado a cada 5 segundos enquanto esta página está aberta; clique em um para abrir o painel dele.",
@@ -2627,7 +2632,7 @@
     "CHANGE": "ALTERAÇÃO",
     "What changed": "O que mudou",
     "One of the reports was changed after it was written: its checksum does not match. Its figures may not be what this PC measured.": "Um dos relatórios foi alterado depois de ser gravado: a soma de verificação dele não confere. Os valores dele podem não ser o que este PC mediu.",
-    "Temperatures are compared at the same load. Differences under 3 °C and benchmark differences under 5 % are normal variation and count as the same.": "As temperaturas são comparadas com a mesma carga. Diferenças abaixo de 3 °C e diferenças de benchmark abaixo de 5 % são variação normal e contam como iguais.",
+    "Temperatures are compared at the same load. Differences under {0} and benchmark differences under 5 % are normal variation and count as the same.": "As temperaturas são comparadas com a mesma carga. Diferenças abaixo de {0} e diferenças de benchmark abaixo de 5 % são variação normal e contam como iguais.",
     "Save as page…": "Salvar como página…",
     "One ZIP for a forum, a repair shop or a bug report, with exactly what you choose.": "Um ZIP para um fórum, uma assistência técnica ou um relatório de bug, com exatamente o que você escolher.",
     "What goes in": "O que entra",
@@ -2848,7 +2853,7 @@
     "30 and 60 minutes earn a certificate when they pass.": "30 e 60 minutos rendem um certificado quando aprovados.",
     "Memory to test": "Memória a testar",
     "Of the memory that is free when the test starts. Close other programs to test more of it.": "Da memória livre quando o teste começa. Feche outros programas para testar mais dela.",
-    "When an error is found": "Quando um erro for encontrado",
+    "When an error is found": "Ao encontrar um erro",
     "Ends the test as soon as a result is wrong, and shows where.": "Encerra o teste assim que um resultado der errado e mostra onde.",
     "Keeps going to the end and counts every wrong result.": "Continua até o fim e conta cada resultado errado.",
     "Safety limits": "Limites de segurança",
@@ -2993,7 +2998,7 @@
     "The processor and graphics card ran {0} together at full load without a single error.": "O processador e a placa de vídeo funcionaram juntos por {0} em carga total sem um único erro.",
     "The processor ran {0} of verified math without a single error.": "O processador executou {0} de cálculos verificados sem um único erro.",
     "Windows reported {0:N0} hardware errors (WHEA) after {1}.": {
-      "one": "O Windows relatou um erro de hardware (WHEA) após {1}.",
+      "one": "O Windows relatou {0:N0} erro de hardware (WHEA) após {1}.",
       "other": "O Windows relatou {0:N0} erros de hardware (WHEA) após {1}."
     },
     "{0:N0} wrong results; the first from {1} after {2}.": {
@@ -3059,11 +3064,11 @@
     "Hardware error": "Erro de hardware",
     "First pass since the BIOS changed ({0} → {1})": "Primeira aprovação desde a mudança do BIOS ({0} → {1})",
     "Passes again after {0} failed runs, with the memory at {1}": {
-      "one": "Aprovado de novo após uma execução com falha, com a memória em {1}",
+      "one": "Aprovado de novo após {0} execução com falha, com a memória em {1}",
       "other": "Aprovado de novo após {0} execuções com falha, com a memória em {1}"
     },
     "Passes again after {0} failed runs": {
-      "one": "Aprovado de novo após uma execução com falha",
+      "one": "Aprovado de novo após {0} execução com falha",
       "other": "Aprovado de novo após {0} execuções com falha"
     },
     "Passed with the memory at {0} (was {1})": "Aprovado com a memória em {0} (antes {1})",
@@ -3769,7 +3774,7 @@
     "seen at start": "vista na inicialização",
     "from the stability test history": "do histórico de testes de estabilidade",
     "under 1 km": "menos de 1 km",
-    "{0} grid": "rede {0}",
+    "{0} grid": "Rede elétrica: {0}",
     "{0} hour by hour from {1} where known, else {2} ({3} average, Ember)": "{0} hora a hora de {1} quando conhecido; senão, {2} (média de {3}, Ember)",
     "{0}, {1} on average in {2} (Ember)": "{0}, {1} em média em {2} (Ember)",
     "No price": "Sem preço",
@@ -4082,7 +4087,7 @@
     "{0} at the same setting in the last week (median of {1} on {2}).": "{0} na mesma configuração na última semana (mediana de {1} em {2}).",
     "Day-to-day spread early on: ±{0} %; {1}": "Variação diária no início: ±{0} %; {1}",
     "{0} settings compared.": {
-      "one": "uma configuração comparada.",
+      "one": "{0} configuração comparada.",
       "other": "{0} configurações comparadas."
     },
     "Dust on the blades or a clogged filter also lowers the speed, as does a fan header switched between DC and PWM. Only the speed is measured, not noise or vibration.": "Poeira nas pás ou um filtro entupido também reduzem a velocidade, assim como um conector de ventoinha alternado entre DC e PWM. Só a velocidade é medida, não o ruído nem a vibração.",
@@ -4233,7 +4238,7 @@
     "Graphics driver updated": "Driver gráfico atualizado",
     "Memory changed": "Memória alterada",
     "{0} corrected hardware errors reported by Windows": {
-      "one": "Um erro de hardware corrigido relatado pelo Windows",
+      "one": "{0} erro de hardware corrigido relatado pelo Windows",
       "other": "{0} erros de hardware corrigidos relatados pelo Windows"
     },
     "Stability test passed: {0}": "Teste de estabilidade aprovado: {0}",
@@ -4282,6 +4287,14 @@
       "one": "Conectado ao OpenRGB ({0} dispositivo).",
       "other": "Conectado ao OpenRGB ({0} dispositivos)."
     },
+    "Fans change only on verified hardware": "Ventoinhas só mudam em hardware verificado",
+    "If OHM Bench has not been checked on your motherboard chip or graphics card, it reads the fans but no longer changes them. Settings, Fans, Experimental fan control allows it.": "Se o OHM Bench ainda não foi verificado com o chip da sua placa-mãe ou com a sua placa de vídeo, ele lê as ventoinhas, mas não as altera mais. Configurações, Ventoinhas, Controle experimental das ventoinhas permite isso.",
+    "Safer as administrator": "Mais seguro como administrador",
+    "Start with Windows runs a checked copy in Program Files, which programs without administrator rights cannot replace.": "Iniciar com o Windows executa uma cópia verificada em Program Files, que programas sem direitos de administrador não conseguem substituir.",
+    "One name everywhere": "Um só nome em todo lugar",
+    "The program file is OHMBench.exe and the data folder is OHMBench. Your settings and history move by themselves.": "O arquivo do programa é OHMBench.exe e a pasta de dados é OHMBench. Suas configurações e seu histórico são movidos automaticamente.",
+    "Temperatures and dates your way": "Temperaturas e datas do seu jeito",
+    "Fahrenheit now also in the fan curve editor, the curve tuner and Game lab; month names follow the language you chose.": "Fahrenheit agora também no editor da curva da ventoinha, no ajustador de curvas e no Laboratório de jogos; os nomes dos meses seguem o idioma escolhido.",
     "Frame rate, frame times and 1 % lows the PresentMon way, with nothing injected. Each game session is kept with its temperatures, power, cost and what held it back.": "Taxa de quadros, tempos de quadro e 1 % lows ao estilo do PresentMon, sem nada injetado. Cada sessão de jogo é guardada com temperaturas, consumo de energia, custo e o que a limitou.",
     "A year of sensor history": "Um ano de histórico de sensores",
     "Readings kept for up to a year in a few MB, compared at the same load with a week, a month or a year ago. A timeline lists updates, new parts and problems in words.": "Leituras guardadas por até um ano em poucos MB, comparadas com a mesma carga de uma semana, um mês ou um ano atrás. Uma linha do tempo descreve em palavras atualizações, peças novas e problemas.",
@@ -4409,23 +4422,23 @@
     "No alerts this week.": "Nenhum alerta esta semana.",
     "No alerts today.": "Nenhum alerta hoje.",
     "{0} alerts this week, the latest: {1}.": {
-      "one": "1 alerta esta semana, o mais recente: {1}.",
+      "one": "{0} alerta esta semana, o mais recente: {1}.",
       "other": "{0} alertas esta semana, o mais recente: {1}."
     },
     "{0} alerts today, the latest: {1}.": {
-      "one": "1 alerta hoje, o mais recente: {1}.",
+      "one": "{0} alerta hoje, o mais recente: {1}.",
       "other": "{0} alertas hoje, o mais recente: {1}."
     },
     "{0} alerts this week.": {
-      "one": "1 alerta esta semana.",
+      "one": "{0} alerta esta semana.",
       "other": "{0} alertas esta semana."
     },
     "{0} alerts today.": {
-      "one": "1 alerta hoje.",
+      "one": "{0} alerta hoje.",
       "other": "{0} alertas hoje."
     },
     "{0} are still active.": {
-      "one": "1 ainda está ativo.",
+      "one": "{0} ainda está ativo.",
       "other": "{0} ainda estão ativos."
     },
     "Energy this week: {0} kWh": "Energia esta semana: {0} kWh",
@@ -4755,10 +4768,6 @@
     "Link supported": "Link suportado",
     "Link now": "Link atual",
     "build {0}": "compilação {0}",
-    "{0} threads": {
-      "one": "{0} thread",
-      "other": "{0} threads"
-    },
     "driver {0}": "driver {0}",
     "Report: OHM Bench {0}, {1}": "Relatório: OHM Bench {0}, {1}",
     "Serial numbers are included because they were asked for. Share this file only with people who need them.": "Os números de série estão incluídos porque foram solicitados. Compartilhe este arquivo só com quem precisa deles.",
@@ -4932,7 +4941,7 @@
     "From {0} days of readings of {1}; {2} not measured.": "De {0} dias de leituras de {1}; {2} sem medição.",
     "From {0} days of readings of {1}. Every part was measured.": "De {0} dias de leituras de {1}. Todos os componentes foram medidos.",
     "All {0} checks fine.": {
-      "one": "1 verificação em ordem.",
+      "one": "{0} verificação em ordem.",
       "other": "Todas as {0} verificações em ordem."
     },
     "{0} fine": "{0} em ordem",
@@ -5195,6 +5204,10 @@
     "Not measured (no full sensor access); no temperature safety limit": "Não medida (sem acesso completo aos sensores); sem limite de segurança de temperatura",
     "Not measured; no temperature safety limit": "Não medida; sem limite de segurança de temperatura",
     "The {0} test stopped because of an internal error: {1}": "O teste de {0} parou por causa de um erro interno: {1}",
+    "{0} threads": {
+      "one": "{0} thread",
+      "other": "{0} threads"
+    },
     "{0} per core, both threads": "{0} por núcleo, os dois threads",
     "{0} per core, one thread": "{0} por núcleo, um thread",
     "Processor temperature max": "Temperatura máxima do processador",
@@ -5222,6 +5235,7 @@
     "{0} of {1} passed, {2} each": "{0} de {1} aprovados, {2} cada",
     "No wrong results in {0} and no Windows hardware errors, and no safety limit reached.": "Nenhum resultado errado em {0}, nenhum erro de hardware do Windows e nenhum limite de segurança atingido.",
     "No wrong results in {0} and no Windows hardware errors. {1}.": "Nenhum resultado errado em {0} e nenhum erro de hardware do Windows. {1}.",
+    "Stopped because OHM Bench closed.": "Parado porque o OHM Bench foi fechado.",
     "Windows hardware error records could not be read: {0}": "Não foi possível ler os registros de erros de hardware do Windows: {0}",
     "PCI Express device": "Dispositivo PCI Express",
     "{1} reported {0} corrected errors during the test (Windows hardware error log). This is a device report, not a processor or memory error, so it does not fail the test.": {

@@ -550,7 +550,7 @@
     "Log to file": "In Datei protokollieren",
     "Language": "Sprache",
     "The language of the interface. Numbers and dates follow it too. Takes effect the next time OHM Bench starts.": "Die Sprache der Oberfläche. Zahlen und Datumsangaben richten sich ebenfalls danach. Wird beim nächsten Start von OHM Bench wirksam.",
-    "language english eesti polski deutsch translation": "sprache english eesti polski deutsch übersetzung",
+    "language english eesti polski deutsch português brasil translation": "sprache english eesti polski deutsch português brasil übersetzung",
     "Restart to apply": "Neustart erforderlich",
     "OHM Bench is also available in {0}.": "OHM Bench ist auch auf {0} verfügbar.",
     "Use {0}": "{0} verwenden",

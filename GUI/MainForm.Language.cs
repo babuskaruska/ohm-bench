@@ -51,7 +51,7 @@ namespace OpenHardwareMonitor.GUI {
           settings.SetValue(Translations.HintShownKey, true);
           UpdateRestartNotice();
         });
-      section.KeywordsForLastRow("language english eesti polski deutsch translation");
+      section.KeywordsForLastRow("language english eesti polski deutsch português brasil translation");
       section.BadgeForLastRow(() => LanguageRestartPending() ? "Restart to apply" : null);
     }
 

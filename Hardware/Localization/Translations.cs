@@ -37,7 +37,7 @@ namespace OpenHardwareMonitor.Localization {
     private const string ResourceSuffix = ".json";
 
     // The display order of the bundled languages; others follow by native name.
-    private static readonly string[] Preferred = { "en", "et", "pl", "de" };
+    private static readonly string[] Preferred = { "en", "et", "pl", "de", "pt-BR" };
 
     private static volatile Catalog current = Catalog.English;
     [ThreadStatic] private static Catalog? scoped;

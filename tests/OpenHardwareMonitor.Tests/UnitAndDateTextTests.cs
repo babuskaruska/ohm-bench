@@ -66,6 +66,7 @@ namespace OpenHardwareMonitor.Tests {
     [InlineData("de")]
     [InlineData("et")]
     [InlineData("pl")]
+    [InlineData("pt-BR")]
     public void TranslatedDatesNameMonthsInThatLanguage(string id) {
       Catalog catalog = Translations.Get(id)!;
       DateTime day = new DateTime(2026, 12, 23, 12, 0, 0, DateTimeKind.Utc);

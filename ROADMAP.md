@@ -250,7 +250,10 @@ project have sent a hardware report):
 | Memory with the window closed | about 130 MB | under 40 MB | Gate 3 |
 | Smallest download | 127 MB | under 20 MB | Gate 3 |
 
-## 📋 1.1.3 — Security, safety, honesty and one name (no new features)
+## ✅ 1.1.3 — Security, safety, honesty and one name (no new features)
+
+Released with one addition: a Brazilian Portuguese translation by a contributor.
+Still open from the list below: a real phone and a second PC with a pairing code.
 
 **Security**
 - Hardening of elevated start-up, updates and the installer's uninstall, with
@@ -401,7 +404,8 @@ can extend.
 - **Hardware support matrix:** a public list that separates hardware verified
   on a real PC from hardware that is only recognised, kept up to date from
   community reports.
-- Translations (✅ 1.1.0: Estonian, Polish, German; more welcome).
+- Translations (✅ 1.1.0: Estonian, Polish, German; 1.1.3: Brazilian
+  Portuguese; more welcome).
 
 ## Not planned, and why
 

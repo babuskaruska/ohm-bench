@@ -642,7 +642,7 @@ namespace OpenHardwareMonitor.Tests {
       }));
       Assert.Equal(BottleneckKind.FrameCap, hints[0].Kind);
       Assert.Equal(HintConfidence.High, hints[0].Confidence);   // 60 FPS is a refresh rate
-      Assert.Contains("16.7 ms", hints[0].Evidence);
+      Assert.Contains(16.7.ToString("0.0") + " ms", hints[0].Evidence);
     }
 
     [Fact]

@@ -550,7 +550,7 @@
     "Log to file": "Logi faili",
     "Language": "Keel",
     "The language of the interface. Numbers and dates follow it too. Takes effect the next time OHM Bench starts.": "Liidese keel. Ka numbrid ja kuupäevad järgivad seda. Jõustub OHM Benchi järgmisel käivitamisel.",
-    "language english eesti polski deutsch translation": "keel language english eesti polski deutsch tõlge",
+    "language english eesti polski deutsch português brasil translation": "keel language english eesti polski deutsch português brasil tõlge",
     "Restart to apply": "Rakendub taaskäivitusel",
     "OHM Bench is also available in {0}.": "OHM Bench on saadaval ka keeles {0}.",
     "Use {0}": "Kasuta keelt {0}",

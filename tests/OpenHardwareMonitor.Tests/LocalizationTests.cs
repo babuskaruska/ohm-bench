@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Text.Json;
 using OpenHardwareMonitor.Hardware.Stress;
@@ -51,10 +52,11 @@ namespace OpenHardwareMonitor.Tests {
     [Fact]
     public void TheShippedLanguagesAreFoundInTheirOrder() {
       IReadOnlyList<string> ids = Translations.Available;
-      Assert.Equal(new[] { "en", "et", "pl", "de" }, new[] { ids[0], ids[1], ids[2], ids[3] });
+      Assert.Equal(new[] { "en", "et", "pl", "de", "pt-BR" }, ids.Take(5));
       Assert.Equal("Eesti", Shipping("et").NativeName);
       Assert.Equal("Polski", Shipping("pl").NativeName);
       Assert.Equal("Deutsch", Shipping("de").NativeName);
+      Assert.Equal("Português (Brasil)", Shipping("pt-BR").NativeName);
       Assert.Null(Translations.Get("xx"));
       Assert.DoesNotContain("en-template", ids);
     }
@@ -302,6 +304,26 @@ namespace OpenHardwareMonitor.Tests {
       }
       Assert.Equal("1 fan", TrN(1, "{0} fan", "{0} fans"));
       Assert.Equal("2 fans", TrN(2, "{0} fan", "{0} fans"));
+    }
+
+    /// <summary>
+    /// French and Brazilian Portuguese use "one" for 0 as well as 1, so a
+    /// number written out there would tell of one alert when there is none.
+    /// </summary>
+    [Theory]
+    [InlineData("pt-BR")]
+    public void WhereZeroIsSingularTheNumberIsNeverWrittenOut(string id) {
+      string path = Path.Combine(RepositoryRoot(), "Resources", "Lang", id + ".json");
+      using JsonDocument doc = JsonDocument.Parse(File.ReadAllBytes(path));
+      Assert.Equal(PluralCategory.One, PluralRules.Select(PluralRules.ForLanguage(id), 0));
+      List<string> wrong = new List<string>();
+      foreach (JsonProperty p in doc.RootElement.GetProperty("strings").EnumerateObject()) {
+        if (p.Value.ValueKind != JsonValueKind.Object)
+          continue;
+        if (p.Value.GetProperty("other").GetString()!.Contains("{0") && !p.Value.GetProperty("one").GetString()!.Contains("{0"))
+          wrong.Add(p.Name);
+      }
+      Assert.Empty(wrong);
     }
 
     [Fact]

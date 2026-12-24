@@ -24,20 +24,20 @@ removes the file. Settings, logs and crash reports in
 
 ## 1. Fill in the hash
 
-The 1.1.2 manifests are complete: the hash of `OpenHardwareMonitor.exe`
-comes from the v1.1.2 release (GitHub reports it as the asset's
+The 1.1.3 manifests are complete: the hash of `OHMBench.exe`
+comes from the v1.1.3 release (GitHub reports it as the asset's
 `sha256` digest, and it matches `SHA256SUMS.txt`).
 
 For a later release, after the release workflow has published it, run from
 this folder:
 
 ```powershell
-./update-manifest.ps1 -Version 1.1.2
+./update-manifest.ps1 -Version 1.1.3
 ```
 
 The script downloads that release's `SHA256SUMS.txt` (not the executable),
 takes the hash of `OHMBench.exe` and writes it into the manifest.
-For a new version, for example `-Version 1.1.2`, it copies the newest
+For a new version, for example `-Version 1.1.3`, it copies the newest
 existing version folder and updates the version, download URL, hash and
 release notes link. Check the description and tags by hand if the release
 changed what the app does.
@@ -47,7 +47,7 @@ changed what the app does.
 With winget installed (it ships with Windows 10 and 11 as App Installer):
 
 ```powershell
-winget validate --manifest manifests\b\babuskaruska\OHMBench\1.1.2
+winget validate --manifest manifests\b\babuskaruska\OHMBench\1.1.3
 ```
 
 To try the package locally before submitting, allow local manifests once
@@ -55,7 +55,7 @@ To try the package locally before submitting, allow local manifests once
 
 ```powershell
 winget settings --enable LocalManifestFiles
-winget install --manifest manifests\b\babuskaruska\OHMBench\1.1.2
+winget install --manifest manifests\b\babuskaruska\OHMBench\1.1.3
 ohmbench
 winget uninstall babuskaruska.OHMBench
 ```
@@ -71,7 +71,7 @@ The simplest way is [wingetcreate](https://github.com/microsoft/winget-create)
 pull request with a GitHub token that has the `public_repo` scope:
 
 ```powershell
-wingetcreate submit --token <github-token> manifests\b\babuskaruska\OHMBench\1.1.2
+wingetcreate submit --token <github-token> manifests\b\babuskaruska\OHMBench\1.1.3
 ```
 
 Alternatively, copy the version folder to the same path in a fork of

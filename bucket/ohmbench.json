@@ -1,28 +1,28 @@
 {
-    "version": "1.1.2",
+    "version": "1.1.3",
     "description": "Free, open-source hardware monitor (public beta): cooling health, energy cost, temperatures, fan control, game FPS and stability tests.",
     "homepage": "https://github.com/babuskaruska/ohm-bench",
     "license": "MPL-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/babuskaruska/ohm-bench/releases/download/v1.1.2/OpenHardwareMonitor.exe",
-            "hash": "c239d5a9e0e80c367c295dfadc52d1c981c92fd9c01db30e4d34b659f1b489de"
+            "url": "https://github.com/babuskaruska/ohm-bench/releases/download/v1.1.3/OHMBench.exe",
+            "hash": "b8c990983c3ab8d4099ff5f794c6f474ff000ce214fb521586b1a8928b598471"
         }
     },
     "bin": [
         [
-            "OpenHardwareMonitor.exe",
+            "OHMBench.exe",
             "ohmbench"
         ]
     ],
     "shortcuts": [
         [
-            "OpenHardwareMonitor.exe",
+            "OHMBench.exe",
             "OHM Bench"
         ]
     ],
     "notes": [
-        "Settings and history are kept in your AppData Local folder (OpenHardwareMonitor), not in the Scoop folder.",
+        "Settings and history are kept in your AppData Local folder (OHMBench), not in the Scoop folder.",
         "Use 'scoop update ohmbench' for updates; you can turn off automatic updates under Settings > Updates."
     ],
     "checkver": {

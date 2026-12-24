@@ -1,7 +1,8 @@
 # Translations
 
 OHM Bench is written in English, and English is the default. It also comes in
-**Eesti** (Estonian), **Polski** (Polish) and **Deutsch** (German). The
+**Eesti** (Estonian), **Polski** (Polish), **Deutsch** (German) and
+**Português (Brasil)** (Brazilian Portuguese). The
 language is chosen under Settings › General › Language and applies the next
 time OHM Bench starts. Numbers and dates follow the language: `1,5 W` and
 `30. nov 2026` in Estonian, for example.
@@ -197,3 +198,29 @@ TrC("load", "Light")                           // one English word, two meanings
 | Export for AI | Export für KI |
 | Restart to apply | Neustart erforderlich |
 | Ctrl, Shift | Strg, Umschalt |
+
+### Português (Brasil) ("você" style, as in Brazilian Portuguese Windows)
+
+| English | Português (Brasil) |
+|---|---|
+| Overview / Sensors / Fans | Visão geral / Sensores / Ventoinhas |
+| Health / Energy / Test | Saúde / Energia / Teste |
+| Lighting / Settings | Iluminação / Configurações |
+| fan, sensor | ventoinha, sensor |
+| throttling, throttled | throttling, com throttling |
+| load; idle, light, medium, heavy | carga; ociosa, leve, média, pesada |
+| estimated, calibrated | estimado, calibrado |
+| power draw; power supply | consumo de energia; fonte de alimentação |
+| processor, graphics card, motherboard | processador, placa de vídeo, placa-mãe |
+| drive, memory, cooling | unidade, memória, refrigeração |
+| alert, notification | alerta, notificação |
+| widget, sensor panel | widget, painel de sensores |
+| report, health report | relatório, relatório de saúde |
+| stability test, benchmark | teste de estabilidade, benchmark |
+| checksum, certificate | soma de verificação, certificado |
+| Game lab, frame rate | Laboratório de jogos, taxa de quadros |
+| wall meter, duty | medidor de tomada, ciclo de trabalho |
+| notification area | área de notificação |
+| Export for AI | Exportar para IA |
+| Restart to apply | Reinicie para aplicar |
+| Ctrl, Shift | Ctrl, Shift |
